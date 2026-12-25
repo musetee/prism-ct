@@ -2,7 +2,7 @@
 
 **PRISM-CT 是一个开源评估框架，用来研究 CT 扫描和重建方式如何影响低对比度病灶的检出。** 它模拟有病灶和无病灶的头颅螺旋 CT 扫描，用四种方法分别重建同一组投影，再用模型观察者评估两类图像有多容易区分。
 
-[English](README.md) · [交互演示](#交互演示) · [研究示例](#研究示例) · [快速开始](#快速开始) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
+[English](README.md) · [交互演示](https://musetee.org/playgrounds/prism-ct/?lang=zh) · [研究示例](#研究示例) · [快速开始](#快速开始) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
 
 ## 工作流程
 

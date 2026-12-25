@@ -2,7 +2,7 @@
 
 **PRISM-CT is an open-source framework for evaluating how CT acquisition and reconstruction affect low-contrast lesion detectability.** It simulates helical head CT scans with and without a lesion, reconstructs the same projections four ways, and measures how well model observers can tell the two cases apart.
 
-[简体中文](README.zh-CN.md) · [Interactive demo](#interactive-demo) · [Example study](#example-study) · [Quick start](#quick-start) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
+[简体中文](README.zh-CN.md) · [Interactive demo](https://musetee.org/playgrounds/prism-ct/) · [Example study](#example-study) · [Quick start](#quick-start) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
 
 ## Workflow
 
