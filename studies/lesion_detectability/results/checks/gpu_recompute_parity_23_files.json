@@ -1,0 +1,511 @@
+{
+  "verification": "a100_recompute_all_23_h100_shards",
+  "n_shards_verified": 23,
+  "n_eval_forbild_shards": 13,
+  "n_eval_p0_shards": 10,
+  "old_gpus": [
+    "NVIDIA H100"
+  ],
+  "new_gpus": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100-PCIE-40GB"
+  ],
+  "total_elements_compared": 4446704,
+  "global_max_abs_diff_hu": 0.0,
+  "exact_bitwise_equal_all_arrays": true,
+  "passed": true,
+  "shards": [
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noiseless_phi6.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "fa078eb9f99d239911f385bf40f832fe44f865686c1a6663567f6f73144c298f",
+      "new_sha256": "fa078eb9f99d239911f385bf40f832fe44f865686c1a6663567f6f73144c298f",
+      "array_keys": [
+        "bhc120_h0__F0_skullbase_left",
+        "bhc120_h0__F1_skullbase_right",
+        "bhc120_h1__F0_skullbase_left__d6_c10",
+        "bhc120_h1__F1_skullbase_right__d6_c10",
+        "center_xyz_mm__F0_skullbase_left",
+        "center_xyz_mm__F1_skullbase_right",
+        "gt_h0__F0_skullbase_left",
+        "gt_h0__F1_skullbase_right",
+        "gt_h1__F0_skullbase_left__d6_c10",
+        "gt_h1__F1_skullbase_right__d6_c10",
+        "mono70_h0__F0_skullbase_left",
+        "mono70_h0__F1_skullbase_right",
+        "mono70_h1__F0_skullbase_left__d6_c10",
+        "mono70_h1__F1_skullbase_right__d6_c10",
+        "x_patch_mm__F0_skullbase_left",
+        "x_patch_mm__F1_skullbase_right",
+        "y_patch_mm__F0_skullbase_left",
+        "y_patch_mm__F1_skullbase_right",
+        "z_patch_mm__F0_skullbase_left",
+        "z_patch_mm__F1_skullbase_right"
+      ],
+      "n_elements": 184464,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H0_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "80b53319c06494757fb2dc7b28b1c0f1b161154c46db4d03e2929b9f19635d99",
+      "new_sha256": "80b53319c06494757fb2dc7b28b1c0f1b161154c46db4d03e2929b9f19635d99",
+      "array_keys": [
+        "center_xyz_mm__F0_skullbase_left",
+        "center_xyz_mm__F1_skullbase_right",
+        "draw_indices",
+        "noise_family_ids",
+        "patch__F0_skullbase_left",
+        "patch__F1_skullbase_right",
+        "seeds",
+        "x_patch_mm__F0_skullbase_left",
+        "x_patch_mm__F1_skullbase_right",
+        "y_patch_mm__F0_skullbase_left",
+        "y_patch_mm__F1_skullbase_right",
+        "z_patch_mm__F0_skullbase_left",
+        "z_patch_mm__F1_skullbase_right"
+      ],
+      "n_elements": 327848,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H0_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "38a74f24fead3d88e382745d68a2bec1288e6db749d9d2fe5a20b0cda7fa8405",
+      "new_sha256": "38a74f24fead3d88e382745d68a2bec1288e6db749d9d2fe5a20b0cda7fa8405",
+      "array_keys": [
+        "center_xyz_mm__F0_skullbase_left",
+        "center_xyz_mm__F1_skullbase_right",
+        "draw_indices",
+        "noise_family_ids",
+        "patch__F0_skullbase_left",
+        "patch__F1_skullbase_right",
+        "seeds",
+        "x_patch_mm__F0_skullbase_left",
+        "x_patch_mm__F1_skullbase_right",
+        "y_patch_mm__F0_skullbase_left",
+        "y_patch_mm__F1_skullbase_right",
+        "z_patch_mm__F0_skullbase_left",
+        "z_patch_mm__F1_skullbase_right"
+      ],
+      "n_elements": 327848,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H0_phi6_d0016_0023.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "832f60e3b5fbd6ab166335d12715401daff2df92b720925016082a6b87ebff09",
+      "new_sha256": "832f60e3b5fbd6ab166335d12715401daff2df92b720925016082a6b87ebff09",
+      "array_keys": [
+        "center_xyz_mm__F0_skullbase_left",
+        "center_xyz_mm__F1_skullbase_right",
+        "draw_indices",
+        "noise_family_ids",
+        "patch__F0_skullbase_left",
+        "patch__F1_skullbase_right",
+        "seeds",
+        "x_patch_mm__F0_skullbase_left",
+        "x_patch_mm__F1_skullbase_right",
+        "y_patch_mm__F0_skullbase_left",
+        "y_patch_mm__F1_skullbase_right",
+        "z_patch_mm__F0_skullbase_left",
+        "z_patch_mm__F1_skullbase_right"
+      ],
+      "n_elements": 327848,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H0_phi6_d0024_0031.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "45acd610199be3b64f1f67f6fabbb7bf68fc4bfed04fbb1c71e22f6cc520b23b",
+      "new_sha256": "45acd610199be3b64f1f67f6fabbb7bf68fc4bfed04fbb1c71e22f6cc520b23b",
+      "array_keys": [
+        "center_xyz_mm__F0_skullbase_left",
+        "center_xyz_mm__F1_skullbase_right",
+        "draw_indices",
+        "noise_family_ids",
+        "patch__F0_skullbase_left",
+        "patch__F1_skullbase_right",
+        "seeds",
+        "x_patch_mm__F0_skullbase_left",
+        "x_patch_mm__F1_skullbase_right",
+        "y_patch_mm__F0_skullbase_left",
+        "y_patch_mm__F1_skullbase_right",
+        "z_patch_mm__F0_skullbase_left",
+        "z_patch_mm__F1_skullbase_right"
+      ],
+      "n_elements": 327848,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F0_skullbase_left_d6_c10_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "1011731cb4b16b9c4c7a4b0681b8118777c257d1225ebbac6c9d5febe8bb218c",
+      "new_sha256": "1011731cb4b16b9c4c7a4b0681b8118777c257d1225ebbac6c9d5febe8bb218c",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F0_skullbase_left_d6_c10_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "8c750bde7e9005845b506a3c1ee886b5ea1127af6ba6d352d73cc39e940c45b6",
+      "new_sha256": "8c750bde7e9005845b506a3c1ee886b5ea1127af6ba6d352d73cc39e940c45b6",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F0_skullbase_left_d6_c10_phi6_d0016_0023.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "152fc5523c0e76d208f11cf02427bd3e8ca42f845ff4fd9380808344ae0de3aa",
+      "new_sha256": "152fc5523c0e76d208f11cf02427bd3e8ca42f845ff4fd9380808344ae0de3aa",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F0_skullbase_left_d6_c10_phi6_d0024_0031.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100-PCIE-40GB",
+      "old_sha256": "7beae7d628528989ac859b19d523fafc19594903e61e82f353ea0f2ac983bea3",
+      "new_sha256": "7beae7d628528989ac859b19d523fafc19594903e61e82f353ea0f2ac983bea3",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F1_skullbase_right_d6_c10_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100-PCIE-40GB",
+      "old_sha256": "0b601469ece99f6d9699e448a53d9aa1621fb795c4da37a96559c841deeccab4",
+      "new_sha256": "0b601469ece99f6d9699e448a53d9aa1621fb795c4da37a96559c841deeccab4",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F1_skullbase_right_d6_c10_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100-PCIE-40GB",
+      "old_sha256": "f267ef1b0ae8f741831a744a0c08b75bc0d7af8a18f3e38b1f982636196c8390",
+      "new_sha256": "f267ef1b0ae8f741831a744a0c08b75bc0d7af8a18f3e38b1f982636196c8390",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F1_skullbase_right_d6_c10_phi6_d0016_0023.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100-PCIE-40GB",
+      "old_sha256": "969d99a9943097cf8b4dbcc8b82721319d83fb0f3ffab36c09a6578451b4457a",
+      "new_sha256": "969d99a9943097cf8b4dbcc8b82721319d83fb0f3ffab36c09a6578451b4457a",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_forbild/forbild_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_F1_skullbase_right_d6_c10_phi6_d0024_0031.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100-PCIE-40GB",
+      "old_sha256": "1f4bbb4dc87b5e61b64efe2ff07d7aa400b72f0df71dd6771c39ef21dc665c33",
+      "new_sha256": "1f4bbb4dc87b5e61b64efe2ff07d7aa400b72f0df71dd6771c39ef21dc665c33",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S0_interpetrous_anchor_d14_c20_anchor_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "436246b7a58e644f51ecdfcce817368b8de73247ca2261ded7fc83de726fa164",
+      "new_sha256": "436246b7a58e644f51ecdfcce817368b8de73247ca2261ded7fc83de726fa164",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S0_interpetrous_anchor_d14_c20_anchor_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "197c232aa8d00a77bc26db27e7b2b4388f14a9e8444c5dd3f2467f00ce0c669e",
+      "new_sha256": "197c232aa8d00a77bc26db27e7b2b4388f14a9e8444c5dd3f2467f00ce0c669e",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S0_interpetrous_anchor_d14_c20_anchor_phi6_d0016_0023.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "beac027615a6b079522885e1a2fef44f2abca2c26cfe03d006d0034ac88e4a71",
+      "new_sha256": "beac027615a6b079522885e1a2fef44f2abca2c26cfe03d006d0034ac88e4a71",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S0_interpetrous_anchor_d14_c20_anchor_phi6_d0024_0031.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "9e7a89383adc511d47a1512f3a8788f17c9a43b244177d14b0466b29a7d5ca45",
+      "new_sha256": "9e7a89383adc511d47a1512f3a8788f17c9a43b244177d14b0466b29a7d5ca45",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S1_interpetrous_ant_d6_c10_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "7cbbf06a88b58e652a0108e7e429e3d7ae9cebb107a9e004ac3dc4a9d882e5b2",
+      "new_sha256": "7cbbf06a88b58e652a0108e7e429e3d7ae9cebb107a9e004ac3dc4a9d882e5b2",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S1_interpetrous_ant_d6_c10_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "a7dc35151b96e1a2b1ecf1e24943aa92cf20e8547e87f02191274ec4c405939e",
+      "new_sha256": "a7dc35151b96e1a2b1ecf1e24943aa92cf20e8547e87f02191274ec4c405939e",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S1_interpetrous_ant_d6_c10_phi6_d0016_0023.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "b3275a6fe4895ac6e0435f790026c7c002efbd4997e1817379d4f9b4b950bc9f",
+      "new_sha256": "b3275a6fe4895ac6e0435f790026c7c002efbd4997e1817379d4f9b4b950bc9f",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S1_interpetrous_ant_d6_c10_phi6_d0024_0031.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "601b6d53c5fca02dc9b8110c402015c38ebb3ba5e8830022f9a31dfce0e37160",
+      "new_sha256": "601b6d53c5fca02dc9b8110c402015c38ebb3ba5e8830022f9a31dfce0e37160",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S2_lat_cereb_left_d6_c10_phi6_d0000_0007.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "929e224b0971982d0866528bc0c662bc915365241c56dd1b24f9a5e6082db2f6",
+      "new_sha256": "929e224b0971982d0866528bc0c662bc915365241c56dd1b24f9a5e6082db2f6",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    },
+    {
+      "rel_path": "eval_p0/closed_dome_C5_320row_p1.00_120kVp_2passBHC/noisy_H1_S2_lat_cereb_left_d6_c10_phi6_d0008_0015.npz",
+      "old_gpu": "NVIDIA H100",
+      "new_gpu": "NVIDIA A100 80GB PCIe",
+      "old_sha256": "95f31af77b8a53146b5b2da7fa42619cf2fa9a5e46175c06ce0ffd8b6b42cc78",
+      "new_sha256": "95f31af77b8a53146b5b2da7fa42619cf2fa9a5e46175c06ce0ffd8b6b42cc78",
+      "array_keys": [
+        "center_xyz_mm",
+        "draw_indices",
+        "noise_family_ids",
+        "patch",
+        "seeds",
+        "x_patch_mm",
+        "y_patch_mm",
+        "z_patch_mm"
+      ],
+      "n_elements": 163936,
+      "bitwise_equal": true,
+      "max_abs_diff_hu": 0.0
+    }
+  ]
+}

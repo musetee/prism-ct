@@ -1,0 +1,25 @@
+PRISM-CT
+Copyright 2026 Zeyu Yang and PRISM-CT Contributors
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party components and data
+
+- katnet-ct (src/external/katnet, Git submodule)
+  https://github.com/musetee/katnet-ct, Apache License 2.0.
+  Its own NOTICE file applies, including the credit to helix2fan
+  (https://github.com/faebstn96/helix2fan, Apache License 2.0).
+
+- diffct (optional dependency, not included)
+  https://github.com/sypsyp97/diffct, Apache License 2.0.
+
+- FORBILD head phantom (not included)
+  Defined by G. Lauritsch and H. Bruder,
+  https://www.dkfz.de/en/x-ray-imaging-and-computed-tomography/head-phantom
+  scripts/fetch_forbild.py downloads the copy kept by the RTK Consortium,
+  https://github.com/RTKConsortium/Forbild. Neither source states a licence.
+
+- Photon attenuation data
+  Values in src/research/head_cone_beam.py follow J. H. Hubbell and
+  S. M. Seltzer, X-Ray Mass Attenuation Coefficients, NIST Standard Reference
+  Database 126, https://doi.org/10.18434/T4D01F.

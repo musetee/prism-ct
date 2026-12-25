@@ -1,0 +1,73 @@
+{
+  "difficulty": {
+    "blinded_pooled_auc_mean_over_methods": 0.868896484375,
+    "n_methods_averaged": 4,
+    "recommended_diameter_mm": 6.0,
+    "recommended_contrast_hu": 10.0,
+    "rule": {
+      "if_gt": 0.95,
+      "then_hu": 5.0,
+      "if_lt": 0.55,
+      "else_if_low_hu": 15.0,
+      "otherwise_hu": 10.0
+    },
+    "n_h0_expected": 32,
+    "n_h0_complete": 32,
+    "n_h1_expected": 32,
+    "n_h1_complete": 32
+  },
+  "precision": {
+    "contrast": "fs_hybrid - helical_wfbp pooled AUC",
+    "target_half_width": 0.05,
+    "assumed_contrast_hu": 10.0,
+    "design": {
+      "sites": 6,
+      "phases": 8
+    },
+    "n_simulated_studies": 200,
+    "rows": [
+      {
+        "n_draws_per_class_per_phase": 32,
+        "half_width_mean": 0.001944848346823827,
+        "half_width_median": 0.001905948102559158,
+        "half_width_p90": 0.00227907335145974,
+        "half_width_max": 0.0028486392328861024,
+        "fraction_meeting_target": 1.0,
+        "bootstrap_check": {
+          "linearized_half_width": 0.002137360811296627,
+          "bootstrap_half_width": 0.002075391345553984
+        }
+      },
+      {
+        "n_draws_per_class_per_phase": 64,
+        "half_width_mean": 0.001370659225364049,
+        "half_width_median": 0.0013454712467102024,
+        "half_width_p90": 0.0015853074064745506,
+        "half_width_max": 0.0019494759256826022,
+        "fraction_meeting_target": 1.0,
+        "bootstrap_check": {
+          "linearized_half_width": 0.0015280830207881997,
+          "bootstrap_half_width": 0.001483319865332705
+        }
+      },
+      {
+        "n_draws_per_class_per_phase": 128,
+        "half_width_mean": 0.0009683186034643254,
+        "half_width_median": 0.0009510889498573708,
+        "half_width_p90": 0.001115508113961841,
+        "half_width_max": 0.0013888926071029596,
+        "fraction_meeting_target": 1.0,
+        "bootstrap_check": {
+          "linearized_half_width": 0.001067885213904228,
+          "bootstrap_half_width": 0.0010009805361430035
+        }
+      }
+    ],
+    "smallest_n_median_meets_target": 32,
+    "smallest_n_p90_meets_target": 32,
+    "pilot_basis": {
+      "strata": 4,
+      "mean_draws_per_stratum": 8.0
+    }
+  }
+}

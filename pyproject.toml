@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-ct"
+version = "0.2.0"
+description = "Simulated wide-cone helical head CT, four reconstruction methods and task-based evaluation of low-contrast lesion detectability."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "src/external/katnet/LICENSE", "src/external/katnet/NOTICE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "torch>=2.1",
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+iterative = ["diffct>=2.5.4"]
+
+[project.urls]
+Repository = "https://github.com/musetee/prism-ct"
+
+[tool.setuptools]
+package-dir = {"" = "src", "KatNet" = "src/external/katnet/KatNet"}
+
+[tool.setuptools.packages.find]
+where = ["src", "src/external/katnet"]
+include = ["KatNet*", "research*", "solvers*", "evaluation*", "scripts*"]
+exclude = ["katnet_diffct*", "external*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "src/external/katnet", "studies/lesion_detectability/src", "."]
+testpaths = ["tests", "studies/lesion_detectability/tests"]
+addopts = "-q"

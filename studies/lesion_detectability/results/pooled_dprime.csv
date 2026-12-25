@@ -1,0 +1,9 @@
+stage,phantom,protocol,lesion_tag,observer,method,scope,estimate,ci95_lo,ci95_hi,n_valid_replicates
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,helical_wfbp,pooled,0.6680854433948615,0.6594414761418493,0.6763624403151062,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,helical_wfbp,within,5.9013017643227155,5.821007083639035,6.182691716323892,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,helical_wfbp_ssp_matched,pooled,0.6679716959851475,0.6596984859935517,0.6758514830554329,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,helical_wfbp_ssp_matched,within,6.191519449820825,6.110276166187058,6.482578523385414,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,exact_1pi_apodized,pooled,3.419670613159911,3.32086144562125,3.5234089197934484,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,exact_1pi_apodized,within,4.312633584113931,4.239919644572455,4.527807885370442,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,fs_hybrid,pooled,3.594449469660027,3.4957550884536137,3.699488280475657,5000
+eval_p0,closed_dome,C5_320row_p1.00_120kVp_2passBHC,d6_c10,score_npw,fs_hybrid,within,4.688377290375497,4.617352782246061,4.916905457208898,5000

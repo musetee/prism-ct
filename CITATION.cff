@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use PRISM-CT in your research, please cite it as below."
+type: software
+title: "A task-based framework for evaluating low-contrast lesion detectability in simulated wide-cone helical head CT"
+version: "0.2.0"
+license: Apache-2.0
+repository-code: "https://github.com/musetee/prism-ct"
+keywords:
+  - computed-tomography
+  - cone-beam-ct
+  - head-ct
+  - lesion-detectability
+  - model-observer
+  - katsevich
+  - image-quality
+authors:
+  - family-names: "Yang"
+    given-names: "Zeyu"
+    affiliation: "Computer Assisted Clinical Medicine, Department for Radiation Oncology, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Mannheim Institute for Intelligent Systems in Medicine, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Interdisciplinary Center for Scientific Computing, Heidelberg University, Heidelberg, Germany"
+  - family-names: "Sun"
+    given-names: "Yipeng"
+    affiliation: "Pattern Recognition Lab, Department of Computer Science, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), Erlangen, Germany"
+  - family-names: "Xu"
+    given-names: "Qizhe"
+    affiliation: "Computer Assisted Clinical Medicine, Department for Radiation Oncology, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Mannheim Institute for Intelligent Systems in Medicine, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Interdisciplinary Center for Scientific Computing, Heidelberg University, Heidelberg, Germany"
+  - family-names: "Liu"
+    given-names: "Hexu"
+    affiliation: "Computer Assisted Clinical Medicine, Department for Radiation Oncology, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
+  - family-names: "Zöllner"
+    given-names: "Frank G."
+    affiliation: "Computer Assisted Clinical Medicine, Department for Radiation Oncology, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Mannheim Institute for Intelligent Systems in Medicine, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany; Interdisciplinary Center for Scientific Computing, Heidelberg University, Heidelberg, Germany"

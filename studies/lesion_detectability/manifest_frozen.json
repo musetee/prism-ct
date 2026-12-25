@@ -1,0 +1,352 @@
+{
+  "release_note": "Same design as the manifest used for the runs. Only the storage path, job number, private commit names and working title were removed and two file paths updated, so the SHA-256 differs from the original.",
+  "original_sha256": "5d64dc0707b0d3ea6d6920cdf080f3fff94d3796a2508aefcfe98d82e238cbb7",
+  "manifest_version": "frozen_v1",
+  "frozen_utc": "2026-12-16T03:03:00Z",
+  "katnet_commit": "090a0c61c0e449f9806fa00d918385a78ad55dad",
+  "pilot_basis": {
+    "pilot_manifest": "studies/lesion_detectability/manifest_pilot.json",
+    "pilot_report": "studies/lesion_detectability/results/pilot/pilot_power.json",
+    "pilot_blinded_pooled_auc": 0.868896484375,
+    "difficulty_decision": "6.0 mm diameter, +10.0 HU contrast (0.55 <= 0.8689 <= 0.95; decided once on blinded pooled AUC averaged across methods)",
+    "sample_size_decision": "N = 32 draws per class per phase (smallest affordable count; projected 95% CI median half-width 0.0019, p90 0.0023 vs 0.05 target)",
+    "measured_seconds_per_recon_a100": 12.3,
+    "measured_peak_vram_gb": 26.389,
+    "slab_vs_full_max_abs_diff_hu": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gpu_noise_independence_verified": true,
+    "pilot_seeds_excluded_from_inference": true,
+    "cudnn_allow_tf32": false,
+    "cuda_matmul_allow_tf32": false
+  },
+  "methods": [
+    "helical_wfbp",
+    "helical_wfbp_ssp_matched",
+    "exact_1pi_apodized",
+    "fs_hybrid"
+  ],
+  "observers": {
+    "primary": "score_npw (2D fixed location-known analytical disk template, 16x16 sub-pixel area weighted, L2-normalized, nominal parenchymal HU subtracted)",
+    "secondary_1": "score_cs (zero-sum center-surround template, annulus R+2..R+5 mm, L2-normalized)",
+    "secondary_2": "score_npwe (AAPM TG-233 eye-filtered linear observer |V_eye(rho)|^2 * t, rho_peak=4.0 cyc/deg, D_view=500 mm, M=1.0, L2-normalized)"
+  },
+  "primary_endpoint": {
+    "contrast": "fs_hybrid - helical_wfbp",
+    "key_secondary_comparator": "fs_hybrid - helical_wfbp_ssp_matched",
+    "metric": "empirical ROC AUC pooled across equally weighted sites and phases within each class (half credit for ties)",
+    "separate_within_stratum_reporting": true,
+    "bootstrap_replicates": 5000,
+    "bootstrap_unit": "independent noise families within (phase, class), retaining all methods, linked sites, and shared H0 negatives together"
+  },
+  "i0_photons": 300000.0,
+  "voxel_mm": 0.75,
+  "draws_per_class_per_phase": 32,
+  "phases": [
+    {
+      "phi_idx": 0,
+      "phi0_deg": 0.0
+    },
+    {
+      "phi_idx": 1,
+      "phi0_deg": 45.0
+    },
+    {
+      "phi_idx": 2,
+      "phi0_deg": 90.0
+    },
+    {
+      "phi_idx": 3,
+      "phi0_deg": 135.0
+    },
+    {
+      "phi_idx": 4,
+      "phi0_deg": 180.0
+    },
+    {
+      "phi_idx": 5,
+      "phi0_deg": 225.0
+    },
+    {
+      "phi_idx": 6,
+      "phi0_deg": 270.0
+    },
+    {
+      "phi_idx": 7,
+      "phi0_deg": 315.0
+    }
+  ],
+  "stages": {
+    "eval_p0": {
+      "priority": "P0",
+      "phantom": "closed_dome",
+      "protocol": "C5_320row_p1.00_120kVp_2passBHC",
+      "sites": [
+        {
+          "site_id": "S0_interpetrous_anchor",
+          "center_xyz_mm": [
+            0.0,
+            -34.0,
+            -10.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            },
+            {
+              "lesion_tag": "d14_c20_anchor",
+              "diameter_mm": 14.0,
+              "contrast_hu": 20.0
+            }
+          ]
+        },
+        {
+          "site_id": "S1_interpetrous_ant",
+          "center_xyz_mm": [
+            0.0,
+            -23.0,
+            -12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "S2_lat_cereb_left",
+          "center_xyz_mm": [
+            -26.0,
+            -46.0,
+            -12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "S3_lat_cereb_right",
+          "center_xyz_mm": [
+            26.0,
+            -46.0,
+            -12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "S4_sup_pf_left",
+          "center_xyz_mm": [
+            -18.0,
+            -36.0,
+            2.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "S5_sup_pf_right",
+          "center_xyz_mm": [
+            18.0,
+            -36.0,
+            2.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    "eval_forbild": {
+      "priority": "Transfer-1",
+      "phantom": "forbild",
+      "protocol": "C5_320row_p1.00_120kVp_2passBHC",
+      "sites": [
+        {
+          "site_id": "F0_skullbase_left",
+          "center_xyz_mm": [
+            -12.0,
+            18.0,
+            12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "F1_skullbase_right",
+          "center_xyz_mm": [
+            12.0,
+            18.0,
+            12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c10",
+              "diameter_mm": 6.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    "eval_64row": [
+      {
+        "priority": "Transfer-2a",
+        "phantom": "closed_dome",
+        "protocol": "R64_64row_p1.00_120kVp_2passBHC",
+        "sites": [
+          {
+            "site_id": "S0_interpetrous_anchor",
+            "center_xyz_mm": [
+              0.0,
+              -34.0,
+              -10.0
+            ],
+            "lesions": [
+              {
+                "lesion_tag": "d6_c10",
+                "diameter_mm": 6.0,
+                "contrast_hu": 10.0
+              }
+            ]
+          },
+          {
+            "site_id": "S2_lat_cereb_left",
+            "center_xyz_mm": [
+              -26.0,
+              -46.0,
+              -12.0
+            ],
+            "lesions": [
+              {
+                "lesion_tag": "d6_c10",
+                "diameter_mm": 6.0,
+                "contrast_hu": 10.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "priority": "Transfer-2b",
+        "phantom": "closed_dome",
+        "protocol": "C5S5_320row_s5_p1.00_120kVp_2passBHC",
+        "sites": [
+          {
+            "site_id": "S0_interpetrous_anchor",
+            "center_xyz_mm": [
+              0.0,
+              -34.0,
+              -10.0
+            ],
+            "lesions": [
+              {
+                "lesion_tag": "d6_c10",
+                "diameter_mm": 6.0,
+                "contrast_hu": 10.0
+              }
+            ]
+          },
+          {
+            "site_id": "S2_lat_cereb_left",
+            "center_xyz_mm": [
+              -26.0,
+              -46.0,
+              -12.0
+            ],
+            "lesions": [
+              {
+                "lesion_tag": "d6_c10",
+                "diameter_mm": 6.0,
+                "contrast_hu": 10.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "eval_factorial": {
+      "priority": "Optional-3",
+      "phantom": "closed_dome",
+      "protocol": "C5_320row_p1.00_120kVp_2passBHC",
+      "note": "Completes the 6/14 mm x +10/+20 HU factorial at S0 and S2 by running only the 5 cells not already in eval_p0 (reusing eval_p0 S0/S2 d6_c10 and S0 d14_c20_anchor).",
+      "sites": [
+        {
+          "site_id": "S0_interpetrous_anchor",
+          "center_xyz_mm": [
+            0.0,
+            -34.0,
+            -10.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c20",
+              "diameter_mm": 6.0,
+              "contrast_hu": 20.0
+            },
+            {
+              "lesion_tag": "d14_c10",
+              "diameter_mm": 14.0,
+              "contrast_hu": 10.0
+            }
+          ]
+        },
+        {
+          "site_id": "S2_lat_cereb_left",
+          "center_xyz_mm": [
+            -26.0,
+            -46.0,
+            -12.0
+          ],
+          "lesions": [
+            {
+              "lesion_tag": "d6_c20",
+              "diameter_mm": 6.0,
+              "contrast_hu": 20.0
+            },
+            {
+              "lesion_tag": "d14_c10",
+              "diameter_mm": 14.0,
+              "contrast_hu": 10.0
+            },
+            {
+              "lesion_tag": "d14_c20",
+              "diameter_mm": 14.0,
+              "contrast_hu": 20.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

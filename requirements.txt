@@ -1,0 +1,14 @@
+# Core runtime dependencies (aligned with pyproject.toml)
+numpy>=1.24
+scipy>=1.11
+torch>=2.1
+matplotlib>=3.8
+Pillow>=10.0
+tqdm>=4.66
+
+# Development / test suite
+pytest>=8.0
+
+# Optional: GPU projector for the iterative methods and the two-pass bone beam-hardening correction
+# Uncomment or install via `pip install -e ".[iterative]"`
+# diffct>=2.5.4

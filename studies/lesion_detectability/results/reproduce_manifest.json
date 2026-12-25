@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "n_boot": 5000,
+    "expected_draws": 32,
+    "base_seed": 20261216,
+    "n_boot_exchange": [
+      2000
+    ]
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "files": {
+    "auc_details.csv": "8afad697c70a0a508bab55303dd87ffc22e442bb7c5722019fe098fcf7fb008c",
+    "auc_per_stratum.csv": "877fdf3124e4465287cfb7b4be5693ec6b1d5d6002e9dcc2ef540362356dc936",
+    "auc_summary.csv": "48a83ee971a14632fb7c486a19a3122ac2386b81b8d28fbe900c1e343d2c18ad",
+    "denominators.csv": "01afc5d1652dc79b01c7e68e93dad668a3d4da97ed5b193567fef475001ee8c6",
+    "factorial_summary.csv": "65a89c7ebbd77f59f8d4818695ad1f2ee24709cf6f8dce130240c60298c8d30d",
+    "figures/fig1_geometry_bias_signal.pdf": "d382bb09cee7c04d07894645c834b19e0789b430f39fc72ca738928982abfaf9",
+    "figures/fig1_geometry_bias_signal.png": "bb0b7e2b4e7f1e44843d020ae36a7ae4efd9663f4539c77cd7010d7de34f39db",
+    "figures/fig2_noise_texture_variance.pdf": "ba89ad4d638c626ddb267dbe681ffc0094c7e6c587e944fb532b600d8298e364",
+    "figures/fig2_noise_texture_variance.png": "4260fa7f6ba62fa09b401ca548b8edf925791132ebf1901641b28b7210165f2d",
+    "figures/fig3_detection_auc_decomposition.pdf": "b70599f02adc143fad37f6ace71f56022281d65d0d2777ff42ed002896f3b461",
+    "figures/fig3_detection_auc_decomposition.png": "ee9a55c2e4dfeb1abe659eff060c9af22cc6c5ea3f535b15f00573fd9c6a4535",
+    "inference_summary.json": "2b53132ae08d2443c4145ef97cf2611b9a2c126717a6170328a67c354a6c170d",
+    "mechanism_exchange.csv": "6a491f3abd3aed2215d51492286ca4d54410beeb3e226af41eefb41ccf616dfa",
+    "mechanism_h0_error.csv": "a4952e22487358a18b64cfdac9133ed13dffe695ea8d65c71e978205613da605",
+    "mechanism_lf_power.csv": "b83f97ddc4e4352c20c4f1ed0de393bc98fdc10604373264f3081b06488dfe86",
+    "mechanism_local_sd.csv": "0ea700bd8c9b32f0cf666273a60644021f3b6bf8bc86d68fe71fc4a63973aa53",
+    "mechanism_nps.csv": "c95a2c7acd1083b7a039637617ba5c3d807feafc4d978aa94e466cda7a61135e",
+    "mechanism_signal.csv": "be18d81dfa12101e861f29253778faaa12e3ba99becfe0d0b5c9cb349301419f",
+    "mechanism_summary.json": "2a464ea78dc2564ca39103fcf582dfa436b18c1483f9f4f3e49ccfca88ff971b",
+    "mechanism_variance.csv": "6fbb69ea73c50de342bf7adc679e55925d26bae4a1a3efc3eb66efc39fabcffe",
+    "posthoc_dprime_within.csv": "2f14da27d5804839934447dba3bfd0efcad9672cb731cd5dde5d513187117542",
+    "posthoc_factorial_joint.csv": "52bf4953773393e4cb43e3ac60a8ee5c6b7f8fb94b68330b0c85ea457b4d360a",
+    "posthoc_h0_counterfactual.csv": "c1630b88cd87a57fda4324b461b9662016385e7ddb107a99d36cf1b233705375",
+    "posthoc_matched_cone.csv": "78a45ea195b19cae392d1d371c04cddac5470ece3f13acb65803aa0d9f7e7b7b",
+    "scores/scores_eval_64row.csv": "c13efc83f0866149b579fe02af6bebfb185e820810b7b199c564955dbc92e2c5",
+    "scores/scores_eval_factorial.csv": "87302649dcbac04cf03f573bb851a175d410e4fc72a175b2e671103c67d6fa42",
+    "scores/scores_eval_forbild.csv": "6419b3d045be3b10f201fa9de8aab2e7814982ab5ac76508636ebcd27c7d71ef",
+    "scores/scores_eval_p0.csv": "332b7ddccafd036bcac0980e92b7ecf5c9537510dc2c35f8b6c9bb9bc5506837"
+  }
+}

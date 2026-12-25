@@ -1,0 +1,12 @@
+analysis,implementation,setting,row_weight_q,pitch,starting_angle_deg,n_angles,pf_rmse_hu,sd_over_angles_hu
+row_weighting,PRISM-CT WFBP,Q = 0.3,0.3,1.0,0,1,20.168768856397442,
+row_weighting,PRISM-CT WFBP,Q = 0.6,0.6,1.0,0,1,34.18511892991962,
+row_weighting,PRISM-CT WFBP,Q = 0.9,0.9,1.0,0,1,58.537422663273645,
+pitch,PRISM-CT WFBP,pitch 0.55,0.6,0.55,0..315,8,19.391737132864392,1.0319991982632477
+pitch,PRISM-CT WFBP,pitch 1.00,0.6,1.0,0..315,8,28.814426658800958,5.344747862275103
+pitch,PRISM-CT WFBP,pitch 1.35,0.6,1.35,0..315,8,12.20422400797668,1.302454060853525
+implementation,PRISM-CT WFBP,Shepp-Logan filter,0.6,1.0,0,1,34.18511015046901,
+implementation,"FreeCT_wFBP 83e6281, adapted","native ramp, sharp (c=1.0, a=1.0)",0.6,1.0,0,1,34.73242072964246,
+implementation,"FreeCT_wFBP 83e6281, adapted","native ramp, medium (c=0.65, a=0.5)",0.6,1.0,0,1,34.26891979174391,
+implementation,"FreeCT_wFBP 83e6281, adapted",Shepp-Logan filter,0.6,1.0,0,1,34.31915549712974,
+implementation,"FreeCT_wFBP 83e6281, adapted",Shepp-Logan filter with cosine weight,0.6,1.0,0,1,34.21697783568822,

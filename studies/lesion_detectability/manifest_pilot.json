@@ -1,0 +1,148 @@
+{
+  "release_note": "Same design as the manifest used for the runs. Only the storage path, job number, private commit names and working title were removed and two file paths updated, so the SHA-256 differs from the original.",
+  "original_sha256": "aedb39ae8f0b8a4203dd1b0f6786966ad4fdfa5f797c3b971f91be2e07e48aa5",
+  "manifest_version": "pilot_v1",
+  "created_utc": "2026-12-16T01:16:00Z",
+  "katnet_commit": "090a0c61c0e449f9806fa00d918385a78ad55dad",
+  "stage": "pilot",
+  "purpose": "Measure runtimes, peak VRAM, storage, seed independence, cropped-slab vs full-volume exact parity, blinded pooled difficulty calibration, and pilot-based precision simulation for N in {32, 64, 128}. Pilot seeds are strictly excluded from evaluation inference.",
+  "phantom": "closed_dome",
+  "protocol": "C5_320row_p1.00_120kVp_2passBHC",
+  "i0_photons": 300000.0,
+  "voxel_mm": 0.75,
+  "volume_shape": [
+    224,
+    320,
+    320
+  ],
+  "methods": [
+    "helical_wfbp",
+    "helical_wfbp_ssp_matched",
+    "exact_1pi_apodized",
+    "fs_hybrid"
+  ],
+  "pilot_phases": [
+    {
+      "phi_idx": 0,
+      "phi0_deg": 0.0
+    },
+    {
+      "phi_idx": 2,
+      "phi0_deg": 90.0
+    }
+  ],
+  "pilot_sites": [
+    {
+      "site_id": "S0_interpetrous_anchor",
+      "region": "inter_petrous",
+      "center_xyz_mm": [
+        0.0,
+        -34.0,
+        -10.0
+      ],
+      "lesions": [
+        {
+          "lesion_tag": "d14_c20_anchor",
+          "diameter_mm": 14.0,
+          "contrast_hu": 20.0
+        },
+        {
+          "lesion_tag": "d6_c10_default",
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0
+        }
+      ]
+    },
+    {
+      "site_id": "S2_lat_cereb_left",
+      "region": "lateral_cerebellar",
+      "center_xyz_mm": [
+        -26.0,
+        -46.0,
+        -12.0
+      ],
+      "lesions": [
+        {
+          "lesion_tag": "d6_c10_default",
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0
+        }
+      ]
+    }
+  ],
+  "all_six_prespecified_sites": [
+    {
+      "site_id": "S0_interpetrous_anchor",
+      "region": "inter_petrous",
+      "center_xyz_mm": [
+        0.0,
+        -34.0,
+        -10.0
+      ]
+    },
+    {
+      "site_id": "S1_interpetrous_ant",
+      "region": "inter_petrous",
+      "center_xyz_mm": [
+        0.0,
+        -23.0,
+        -12.0
+      ]
+    },
+    {
+      "site_id": "S2_lat_cereb_left",
+      "region": "lateral_cerebellar",
+      "center_xyz_mm": [
+        -26.0,
+        -46.0,
+        -12.0
+      ]
+    },
+    {
+      "site_id": "S3_lat_cereb_right",
+      "region": "lateral_cerebellar",
+      "center_xyz_mm": [
+        26.0,
+        -46.0,
+        -12.0
+      ]
+    },
+    {
+      "site_id": "S4_sup_pf_left",
+      "region": "superior_pf",
+      "center_xyz_mm": [
+        -18.0,
+        -36.0,
+        2.0
+      ]
+    },
+    {
+      "site_id": "S5_sup_pf_right",
+      "region": "superior_pf",
+      "center_xyz_mm": [
+        18.0,
+        -36.0,
+        2.0
+      ]
+    }
+  ],
+  "draws_per_class_per_phase": 8,
+  "full_volume_spot_check": {
+    "phi_idx": 0,
+    "draw_idx": 0,
+    "cases": [
+      "H0",
+      "H1:S0_interpetrous_anchor:d6_c10_default",
+      "H1:S2_lat_cereb_left:d6_c10_default"
+    ]
+  },
+  "blinded_difficulty_rule": {
+    "default_diameter_mm": 6.0,
+    "default_contrast_hu": 10.0,
+    "if_pooled_auc_gt": 0.95,
+    "then_contrast_hu_high": 5.0,
+    "if_pooled_auc_lt": 0.55,
+    "then_contrast_hu_low": 15.0,
+    "rule": "Decide ONCE on blinded pooled AUC averaged across methods (never on a method difference)."
+  }
+}

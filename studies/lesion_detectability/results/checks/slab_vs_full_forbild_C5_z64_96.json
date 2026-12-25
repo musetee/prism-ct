@@ -1,0 +1,49 @@
+{
+  "phantom": "forbild",
+  "protocol": "C5_320row_p1.00_120kVp_2passBHC",
+  "phi_idx": 0,
+  "sinogram": "noiseless 120 kVp H0",
+  "z_slab_index": [
+    64,
+    96
+  ],
+  "methods": [
+    "helical_wfbp",
+    "helical_wfbp_ssp_matched",
+    "exact_1pi_apodized",
+    "fs_hybrid"
+  ],
+  "max_abs_diff_hu": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_abs_diff_including_slab_edges_hu": [
+    0.0,
+    21.080322265625,
+    0.0,
+    0.0
+  ],
+  "roi_max_abs_diff_hu": {
+    "F0_skullbase_left": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "F1_skullbase_right": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "tolerance_hu": 0.0001,
+  "passed": true,
+  "torch_version": "2.7.0+cu128",
+  "diffct_version": "2.5.4",
+  "gpu_name": "NVIDIA A100 80GB PCIe",
+  "cudnn_allow_tf32": false,
+  "cuda_matmul_allow_tf32": false
+}

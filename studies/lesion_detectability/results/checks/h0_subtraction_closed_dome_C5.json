@@ -1,0 +1,77 @@
+{
+  "description": "Lesion-free path lengths obtained by removing the benchmark hemorrhage, compared with a direct lesion-free projection of every ray, per starting angle in degrees",
+  "angles": {
+    "0.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "45.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "90.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "135.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "180.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "225.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "270.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    },
+    "315.0": {
+      "max_abs_diff_water_path_mm": 1.52587890625e-05,
+      "max_abs_diff_bone_path_mm": 0.0,
+      "float32_step_at_max_path_mm": 1.52587890625e-05,
+      "max_abs_diff_line_integral_bound": 2.9554743968192833e-07,
+      "tolerance_line_integral": 1e-05,
+      "n_rays": 471859200,
+      "passed": true
+    }
+  }
+}

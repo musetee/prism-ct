@@ -1,0 +1,3 @@
+[submodule "src/external/katnet"]
+	path = src/external/katnet
+	url = https://github.com/musetee/katnet-ct.git

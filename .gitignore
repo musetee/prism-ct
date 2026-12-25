@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/dist/
+build/
+.venv/
+.env
+.env.*
+*.log
+# Raw volume outputs stay local
+outputs/
+results_local/
+*.npz
+*.npy
+*.nii
+*.nii.gz
+*.dcm
+
+# Downloaded by scripts/fetch_forbild.py, not redistributed here
+configs/phantoms/forbild/HeadPhantom.pha

@@ -1,0 +1,52 @@
+name: CPU tests
+
+on:
+  push:
+    branches: ["main", "ai/*"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Quick check
+            python: "3.10"
+            run: bash scripts/smoke_repro.sh
+          - name: Study statistics
+            run: bash scripts/reproduce_study.sh statistics && python -m pytest studies/lesion_detectability/tests/test_observer_stats.py
+          - name: Study simulation
+            run: python -m pytest studies/lesion_detectability/tests/test_forward_recon.py studies/lesion_detectability/tests/test_ground_truth_sampling.py
+          - name: Study precision and slices
+            run: python -m pytest studies/lesion_detectability/tests/test_fp32_verification_and_qual.py
+          - name: Phantoms and reconstruction
+            run: python -m pytest tests/test_closed_dome_phantom.py tests/test_head_cone_beam.py
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python || '3.12' }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install -e ".[dev]"
+          python scripts/fetch_forbild.py
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}

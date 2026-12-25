@@ -1,0 +1,1070 @@
+{
+  "schema": "pf_mechanism_v1/site_verification/1",
+  "gt_supersampling": 4,
+  "sites": [
+    {
+      "site_id": "S0_interpetrous_anchor",
+      "phantom": "closed_dome",
+      "region": "inter_petrous",
+      "center_xyz_mm": [
+        0.0,
+        -34.0,
+        -10.0
+      ],
+      "mirror_of": null,
+      "patch_start_index_zyx": [
+        96,
+        99,
+        144
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        -12.0,
+        -45.75,
+        -12.0
+      ],
+      "patch_box_hi_xyz_mm": [
+        12.0,
+        -21.75,
+        -8.25
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        0.25,
+        -0.125
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_left": 26.9678,
+          "petrous_right": 27.021,
+          "clivus": 38.9062,
+          "skull_inner_table": 43.4179,
+          "dome_subdural_bleed": 55.8013,
+          "sphenoid_sinus": 62.2107,
+          "frontal_sinus": 97.2317
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_left",
+        "nearest_structure_mm": 26.9678,
+        "nearest_bone": "petrous_left",
+        "nearest_bone_mm": 26.9678,
+        "patch_box_to_structure_mm": {
+          "petrous_left": 9.7899,
+          "petrous_right": 9.7961,
+          "clivus": 26.6562,
+          "skull_inner_table": 31.2047,
+          "dome_subdural_bleed": 48.4448,
+          "sphenoid_sinus": 49.8015,
+          "frontal_sinus": 84.9121
+        },
+        "patch_box_nearest": "petrous_left",
+        "patch_box_clearance_mm": 9.7899
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 23.9678,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              19,
+              35,
+              34
+            ],
+            "n_voxels_outside_sphere": 22180,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 0.99981
+          },
+          "passed": true
+        },
+        "d14_c20": {
+          "diameter_mm": 14.0,
+          "contrast_hu": 20.0,
+          "sphere_surface_clearance_mm": 19.9678,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              29,
+              35,
+              34
+            ],
+            "n_voxels_outside_sphere": 30226,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 20.0,
+            "core_max_diff_hu": 20.0,
+            "sampled_volume_over_sphere_volume": 1.00035
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "S1_interpetrous_ant",
+      "phantom": "closed_dome",
+      "region": "inter_petrous",
+      "center_xyz_mm": [
+        0.0,
+        -23.0,
+        -12.0
+      ],
+      "mirror_of": null,
+      "patch_start_index_zyx": [
+        93,
+        113,
+        144
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        -12.0,
+        -35.25,
+        -14.25
+      ],
+      "patch_box_hi_xyz_mm": [
+        12.0,
+        -11.25,
+        -10.5
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        -0.25,
+        -0.375
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_left": 19.5759,
+          "petrous_right": 19.5759,
+          "clivus": 27.9536,
+          "skull_inner_table": 47.957,
+          "sphenoid_sinus": 51.0399,
+          "dome_subdural_bleed": 54.7171,
+          "frontal_sinus": 87.0834
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_left",
+        "nearest_structure_mm": 19.5759,
+        "nearest_bone": "petrous_left",
+        "nearest_bone_mm": 19.5759,
+        "patch_box_to_structure_mm": {
+          "petrous_right": 2.9835,
+          "petrous_left": 2.9835,
+          "clivus": 16.1596,
+          "skull_inner_table": 37.3141,
+          "sphenoid_sinus": 39.0986,
+          "dome_subdural_bleed": 49.8177,
+          "frontal_sinus": 75.3907
+        },
+        "patch_box_nearest": "petrous_right",
+        "patch_box_clearance_mm": 2.9835
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 16.5759,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              18,
+              35,
+              34
+            ],
+            "n_voxels_outside_sphere": 20992,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 1.00226
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "S2_lat_cereb_left",
+      "phantom": "closed_dome",
+      "region": "lateral_cerebellar",
+      "center_xyz_mm": [
+        -26.0,
+        -46.0,
+        -12.0
+      ],
+      "mirror_of": null,
+      "patch_start_index_zyx": [
+        93,
+        83,
+        109
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        -38.25,
+        -57.75,
+        -14.25
+      ],
+      "patch_box_hi_xyz_mm": [
+        -14.25,
+        -33.75,
+        -10.5
+      ],
+      "patch_center_offset_xyz_mm": [
+        -0.25,
+        0.25,
+        -0.375
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_left": 22.5782,
+          "skull_inner_table": 24.5341,
+          "petrous_right": 54.2375,
+          "clivus": 55.489,
+          "dome_subdural_bleed": 73.3492,
+          "sphenoid_sinus": 77.5495,
+          "frontal_sinus": 111.7207
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_left",
+        "nearest_structure_mm": 22.5782,
+        "nearest_bone": "petrous_left",
+        "nearest_bone_mm": 22.5782,
+        "patch_box_to_structure_mm": {
+          "petrous_left": 6.7155,
+          "skull_inner_table": 7.9131,
+          "petrous_right": 37.4229,
+          "clivus": 40.3301,
+          "dome_subdural_bleed": 61.5957,
+          "sphenoid_sinus": 62.7728,
+          "frontal_sinus": 97.8763
+        },
+        "patch_box_nearest": "petrous_left",
+        "patch_box_clearance_mm": 6.7155
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 19.5782,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              18,
+              35,
+              35
+            ],
+            "n_voxels_outside_sphere": 21620,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 0.99981
+          },
+          "passed": true
+        },
+        "d14_c20": {
+          "diameter_mm": 14.0,
+          "contrast_hu": 20.0,
+          "sphere_surface_clearance_mm": 15.5782,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              30,
+              35,
+              35
+            ],
+            "n_voxels_outside_sphere": 32466,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 20.0,
+            "core_max_diff_hu": 20.0,
+            "sampled_volume_over_sphere_volume": 1.00035
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "S3_lat_cereb_right",
+      "phantom": "closed_dome",
+      "region": "lateral_cerebellar",
+      "center_xyz_mm": [
+        26.0,
+        -46.0,
+        -12.0
+      ],
+      "mirror_of": "S2_lat_cereb_left",
+      "patch_start_index_zyx": [
+        93,
+        83,
+        179
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        14.25,
+        -57.75,
+        -14.25
+      ],
+      "patch_box_hi_xyz_mm": [
+        38.25,
+        -33.75,
+        -10.5
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.25,
+        0.25,
+        -0.375
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_right": 22.5782,
+          "skull_inner_table": 24.5341,
+          "petrous_left": 54.2375,
+          "clivus": 55.489,
+          "dome_subdural_bleed": 60.7052,
+          "sphenoid_sinus": 77.5495,
+          "frontal_sinus": 111.7207
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_right",
+        "nearest_structure_mm": 22.5782,
+        "nearest_bone": "petrous_right",
+        "nearest_bone_mm": 22.5782,
+        "patch_box_to_structure_mm": {
+          "petrous_right": 6.7155,
+          "skull_inner_table": 7.9131,
+          "petrous_left": 37.4229,
+          "clivus": 40.3301,
+          "dome_subdural_bleed": 53.5418,
+          "sphenoid_sinus": 62.7728,
+          "frontal_sinus": 97.8763
+        },
+        "patch_box_nearest": "petrous_right",
+        "patch_box_clearance_mm": 6.7155
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 19.5782,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              18,
+              35,
+              35
+            ],
+            "n_voxels_outside_sphere": 21620,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 0.99981
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "S4_sup_pf_left",
+      "phantom": "closed_dome",
+      "region": "superior_pf",
+      "center_xyz_mm": [
+        -18.0,
+        -36.0,
+        2.0
+      ],
+      "mirror_of": null,
+      "patch_start_index_zyx": [
+        112,
+        96,
+        120
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        -30.0,
+        -48.0,
+        0.0
+      ],
+      "patch_box_hi_xyz_mm": [
+        -6.0,
+        -24.0,
+        3.75
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        0.0,
+        -0.125
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_left": 20.3938,
+          "skull_inner_table": 39.7273,
+          "petrous_right": 43.7732,
+          "clivus": 44.9445,
+          "dome_subdural_bleed": 54.709,
+          "sphenoid_sinus": 68.7033,
+          "frontal_sinus": 98.3446
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_left",
+        "nearest_structure_mm": 20.3938,
+        "nearest_bone": "petrous_left",
+        "nearest_bone_mm": 20.3938,
+        "patch_box_to_structure_mm": {
+          "petrous_left": 5.4314,
+          "skull_inner_table": 22.7078,
+          "petrous_right": 27.2319,
+          "clivus": 30.5766,
+          "dome_subdural_bleed": 43.0506,
+          "sphenoid_sinus": 54.9963,
+          "frontal_sinus": 85.1634
+        },
+        "patch_box_nearest": "petrous_left",
+        "patch_box_clearance_mm": 5.4314
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 17.3938,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              19,
+              34,
+              34
+            ],
+            "n_voxels_outside_sphere": 21536,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 1.00226
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "S5_sup_pf_right",
+      "phantom": "closed_dome",
+      "region": "superior_pf",
+      "center_xyz_mm": [
+        18.0,
+        -36.0,
+        2.0
+      ],
+      "mirror_of": "S4_sup_pf_left",
+      "patch_start_index_zyx": [
+        112,
+        96,
+        168
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        6.0,
+        -48.0,
+        0.0
+      ],
+      "patch_box_hi_xyz_mm": [
+        30.0,
+        -24.0,
+        3.75
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        0.0,
+        -0.125
+      ],
+      "nominal_bg_hu": 35.0,
+      "h0_patch_min_hu": 34.99996566772461,
+      "h0_patch_max_hu": 34.99996566772461,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "petrous_right": 20.8541,
+          "skull_inner_table": 39.7273,
+          "dome_subdural_bleed": 43.1199,
+          "petrous_left": 43.5665,
+          "clivus": 44.9445,
+          "sphenoid_sinus": 68.7033,
+          "frontal_sinus": 98.3446
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "petrous_left": "bone",
+          "petrous_right": "bone",
+          "clivus": "bone",
+          "sphenoid_sinus": "air",
+          "frontal_sinus": "air",
+          "dome_subdural_bleed": "soft_insert"
+        },
+        "nearest_structure": "petrous_right",
+        "nearest_structure_mm": 20.8541,
+        "nearest_bone": "petrous_right",
+        "nearest_bone_mm": 20.8541,
+        "patch_box_to_structure_mm": {
+          "petrous_right": 6.0188,
+          "skull_inner_table": 22.7078,
+          "petrous_left": 26.9946,
+          "clivus": 30.5766,
+          "dome_subdural_bleed": 36.9211,
+          "sphenoid_sinus": 54.9963,
+          "frontal_sinus": 85.1634
+        },
+        "patch_box_nearest": "petrous_right",
+        "patch_box_clearance_mm": 6.0188
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 17.8541,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              19,
+              34,
+              34
+            ],
+            "n_voxels_outside_sphere": 21536,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 1.00226
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "F0_skullbase_left",
+      "phantom": "forbild",
+      "region": "forbild_skull_base",
+      "center_xyz_mm": [
+        -12.0,
+        18.0,
+        12.0
+      ],
+      "mirror_of": null,
+      "patch_start_index_zyx": [
+        77,
+        184,
+        144
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        -24.0,
+        6.0,
+        9.75
+      ],
+      "patch_box_hi_xyz_mm": [
+        0.0,
+        30.0,
+        13.5
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        0.0,
+        -0.375
+      ],
+      "nominal_bg_hu": 50.0,
+      "h0_patch_min_hu": 50.0,
+      "h0_patch_max_hu": 50.0,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "bone_14": 19.1736,
+          "ventricle_12": 21.7332,
+          "eye_1": 23.1365,
+          "bone_8": 26.5328,
+          "bone_9": 35.1624,
+          "frontal_sinus_7": 38.5597,
+          "bone_10": 43.7642,
+          "eye_2": 44.162,
+          "bone_11": 56.893,
+          "left_inner_ear": 57.667,
+          "temporal_bone_right": 64.318,
+          "bone_15": 67.8017,
+          "skull_inner_table": 74.6253,
+          "sphere_3": 104.6712,
+          "sphere_4": 107.0308,
+          "subdural_13": 107.2608,
+          "protuberance_17": 122.758,
+          "protuberance_16": 123.1026
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "ventricle_12": "soft_insert",
+          "frontal_sinus_7": "air",
+          "eye_1": "soft_insert",
+          "eye_2": "soft_insert",
+          "sphere_3": "soft_insert",
+          "sphere_4": "soft_insert",
+          "bone_14": "bone",
+          "bone_15": "bone",
+          "bone_8": "bone",
+          "bone_9": "bone",
+          "bone_10": "bone",
+          "bone_11": "bone",
+          "subdural_13": "soft_insert",
+          "protuberance_16": "bone",
+          "protuberance_17": "bone",
+          "temporal_bone_right": "bone",
+          "left_inner_ear": "bone"
+        },
+        "nearest_structure": "bone_14",
+        "nearest_structure_mm": 19.1736,
+        "nearest_bone": "bone_14",
+        "nearest_bone_mm": 19.1736,
+        "patch_box_to_structure_mm": {
+          "eye_1": 6.4398,
+          "ventricle_12": 7.1168,
+          "bone_14": 7.6563,
+          "bone_8": 14.3479,
+          "bone_9": 18.29,
+          "frontal_sinus_7": 24.8731,
+          "eye_2": 28.7756,
+          "bone_10": 29.0331,
+          "bone_11": 39.8913,
+          "left_inner_ear": 43.8785,
+          "temporal_bone_right": 50.1427,
+          "bone_15": 55.0238,
+          "skull_inner_table": 59.2377,
+          "subdural_13": 90.1615,
+          "sphere_3": 92.4938,
+          "sphere_4": 93.0964,
+          "protuberance_17": 110.1502,
+          "protuberance_16": 110.4313
+        },
+        "patch_box_nearest": "eye_1",
+        "patch_box_clearance_mm": 6.4398
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 16.1736,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              18,
+              34,
+              34
+            ],
+            "n_voxels_outside_sphere": 20400,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 1.00575
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "site_id": "F1_skullbase_right",
+      "phantom": "forbild",
+      "region": "forbild_skull_base",
+      "center_xyz_mm": [
+        12.0,
+        18.0,
+        12.0
+      ],
+      "mirror_of": "F0_skullbase_left",
+      "patch_start_index_zyx": [
+        77,
+        184,
+        176
+      ],
+      "patch_shape_zyx": [
+        5,
+        32,
+        32
+      ],
+      "patch_box_lo_xyz_mm": [
+        0.0,
+        6.0,
+        9.75
+      ],
+      "patch_box_hi_xyz_mm": [
+        24.0,
+        30.0,
+        13.5
+      ],
+      "patch_center_offset_xyz_mm": [
+        0.0,
+        0.0,
+        -0.375
+      ],
+      "nominal_bg_hu": 50.0,
+      "h0_patch_min_hu": 50.0,
+      "h0_patch_max_hu": 50.0,
+      "h0_patch_homogeneous": true,
+      "clearance": {
+        "center_to_structure_mm": {
+          "bone_14": 19.1736,
+          "ventricle_12": 21.7332,
+          "eye_2": 23.1365,
+          "bone_9": 26.5815,
+          "bone_8": 35.1077,
+          "frontal_sinus_7": 38.5597,
+          "temporal_bone_right": 41.9251,
+          "bone_11": 43.7642,
+          "eye_1": 44.162,
+          "bone_10": 56.893,
+          "bone_15": 67.8017,
+          "skull_inner_table": 74.6253,
+          "left_inner_ear": 81.022,
+          "subdural_13": 91.4904,
+          "sphere_4": 104.6712,
+          "sphere_3": 107.0308,
+          "protuberance_17": 122.758,
+          "protuberance_16": 123.1026
+        },
+        "structure_material": {
+          "skull_inner_table": "bone",
+          "ventricle_12": "soft_insert",
+          "frontal_sinus_7": "air",
+          "eye_1": "soft_insert",
+          "eye_2": "soft_insert",
+          "sphere_3": "soft_insert",
+          "sphere_4": "soft_insert",
+          "bone_14": "bone",
+          "bone_15": "bone",
+          "bone_8": "bone",
+          "bone_9": "bone",
+          "bone_10": "bone",
+          "bone_11": "bone",
+          "subdural_13": "soft_insert",
+          "protuberance_16": "bone",
+          "protuberance_17": "bone",
+          "temporal_bone_right": "bone",
+          "left_inner_ear": "bone"
+        },
+        "nearest_structure": "bone_14",
+        "nearest_structure_mm": 19.1736,
+        "nearest_bone": "bone_14",
+        "nearest_bone_mm": 19.1736,
+        "patch_box_to_structure_mm": {
+          "eye_2": 6.4398,
+          "ventricle_12": 7.1168,
+          "bone_14": 7.6563,
+          "bone_9": 14.3971,
+          "bone_8": 18.2331,
+          "frontal_sinus_7": 24.8731,
+          "temporal_bone_right": 26.9351,
+          "eye_1": 28.7756,
+          "bone_11": 29.0331,
+          "bone_10": 39.8913,
+          "bone_15": 55.0238,
+          "skull_inner_table": 59.2377,
+          "left_inner_ear": 67.7366,
+          "subdural_13": 74.5951,
+          "sphere_4": 92.4938,
+          "sphere_3": 93.0964,
+          "protuberance_17": 110.1502,
+          "protuberance_16": 110.4313
+        },
+        "patch_box_nearest": "eye_2",
+        "patch_box_clearance_mm": 6.4398
+      },
+      "lesions": {
+        "d6_c10": {
+          "diameter_mm": 6.0,
+          "contrast_hu": 10.0,
+          "sphere_surface_clearance_mm": 16.1736,
+          "sphere_inside_patch_xy": true,
+          "material_precedence_ok": true,
+          "confinement": {
+            "block_shape_zyx": [
+              18,
+              34,
+              34
+            ],
+            "n_voxels_outside_sphere": 20400,
+            "max_abs_diff_outside_hu": 0.0,
+            "core_min_diff_hu": 10.0,
+            "core_max_diff_hu": 10.0,
+            "sampled_volume_over_sphere_volume": 1.00575
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "mirror_pairs": [
+    {
+      "left": "S2_lat_cereb_left",
+      "right": "S3_lat_cereb_right",
+      "ix_start_mirror_exact": true,
+      "x_axes_mirror_exact": true,
+      "same_y_and_z_rows": true
+    },
+    {
+      "left": "S4_sup_pf_left",
+      "right": "S5_sup_pf_right",
+      "ix_start_mirror_exact": true,
+      "x_axes_mirror_exact": true,
+      "same_y_and_z_rows": true
+    },
+    {
+      "left": "F0_skullbase_left",
+      "right": "F1_skullbase_right",
+      "ix_start_mirror_exact": true,
+      "x_axes_mirror_exact": true,
+      "same_y_and_z_rows": true
+    }
+  ],
+  "uniform_brain": {
+    "z_mm": [
+      10.125,
+      13.125,
+      16.125,
+      19.125,
+      22.125,
+      25.125
+    ],
+    "iz": [
+      125,
+      129,
+      133,
+      137,
+      141,
+      145
+    ],
+    "iy0": 128,
+    "ix0": 128,
+    "shape": [
+      6,
+      64,
+      64
+    ],
+    "gt_min_hu": 34.99996566772461,
+    "gt_max_hu": 34.99996566772461,
+    "homogeneous": true
+  },
+  "protocols": {
+    "closed_dome:C5_320row_p1.00_120kVp_2passBHC": {
+      "detector_rows": 320,
+      "pitch_factor": 1.0,
+      "table_feed_mm_per_turn": 192.0,
+      "n_turns": 2.5,
+      "total_views": 2880,
+      "sod_mm": 595.0,
+      "sdd_mm": 1085.6,
+      "half_cone_deg": 9.1654,
+      "pass1_z_half_mm": 76.8,
+      "half_fan_arc_deg": 13.5584,
+      "helix_coverage": {
+        "volume_half_z_mm": 84.0,
+        "table_travel_half_mm": 240.0,
+        "required_half_travel_mm": 189.28,
+        "covered": true
+      }
+    },
+    "closed_dome:R64_64row_p1.00_120kVp_2passBHC": {
+      "detector_rows": 64,
+      "pitch_factor": 1.0,
+      "table_feed_mm_per_turn": 38.4,
+      "n_turns": 7.0,
+      "total_views": 8064,
+      "sod_mm": 595.0,
+      "sdd_mm": 1085.6,
+      "half_cone_deg": 1.8482,
+      "pass1_z_half_mm": 84.0,
+      "half_fan_arc_deg": 13.5584,
+      "helix_coverage": {
+        "volume_half_z_mm": 84.0,
+        "table_travel_half_mm": 134.4,
+        "required_half_travel_mm": 105.056,
+        "covered": true
+      }
+    },
+    "closed_dome:C5S5_320row_p1.00_SODx5_120kVp_2passBHC": {
+      "detector_rows": 320,
+      "pitch_factor": 1.0,
+      "table_feed_mm_per_turn": 192.0,
+      "n_turns": 2.5,
+      "total_views": 2880,
+      "sod_mm": 2975.0,
+      "sdd_mm": 5428.0,
+      "half_cone_deg": 1.8482,
+      "pass1_z_half_mm": 76.8,
+      "half_fan_arc_deg": 2.7117,
+      "helix_coverage": {
+        "volume_half_z_mm": 84.0,
+        "table_travel_half_mm": 240.0,
+        "required_half_travel_mm": 181.849,
+        "covered": true
+      }
+    },
+    "forbild:C5_320row_p1.00_120kVp_2passBHC": {
+      "detector_rows": 320,
+      "pitch_factor": 1.0,
+      "table_feed_mm_per_turn": 192.0,
+      "n_turns": 2.0,
+      "total_views": 2304,
+      "sod_mm": 595.0,
+      "sdd_mm": 1085.6,
+      "half_cone_deg": 9.1654,
+      "pass1_z_half_mm": 114.0,
+      "half_fan_arc_deg": 13.5584,
+      "helix_coverage": {
+        "volume_half_z_mm": 48.0,
+        "table_travel_half_mm": 192.0,
+        "required_half_travel_mm": 156.411,
+        "covered": true
+      }
+    }
+  },
+  "notes": [
+    "Sites were fixed from analytic anatomy only; no reconstruction or error map was read.",
+    "FORBILD: +y is anterior in HeadPhantom.pha (frontal sinus y=+84 mm, eyes y=+43 mm, occipital protuberance y=-111.5 mm). The y >= 15 mm region that v1.2 calls Brain_PF_Base is skull base near the orbits, not the anatomical posterior fossa; describe these two sites as skull-base parenchyma.",
+    "Closed-Dome: the two petrous ellipsoids carry opposite pitch angles, so the bone is not an exact left-right mirror image although the paired patches are; S4/S5 clearances differ by about 0.5 mm."
+  ],
+  "forbild_site_selection": {
+    "rule": "Reproduce the FORBILD site choice from geometry alone. Candidates are mirrored centres ``(+-x, y, z)`` on a 1 mm lattice with ``y >= 15 mm`` and ``|z| <= 12 mm`` whose two patch boxes do not overlap (``x >= 12 mm``) and contain only plain parenchyma. The pair with the largest patch-box clearance wins; a voxel distance map ranks the candidates and the exact distances re-rank the first ``refine``.",
+    "n_valid_pairs": 3897,
+    "selected_abs_x_y_z_mm": [
+      12,
+      18,
+      12
+    ],
+    "selected_patch_box_clearance_mm": 6.4398,
+    "runners_up": [
+      [
+        6.4212,
+        12,
+        18,
+        11
+      ],
+      [
+        6.4197,
+        12,
+        18,
+        10
+      ],
+      [
+        6.3866,
+        12,
+        17,
+        12
+      ],
+      [
+        6.2204,
+        12,
+        17,
+        11
+      ],
+      [
+        6.1761,
+        13,
+        17,
+        12
+      ]
+    ],
+    "matches_prespecified_sites": true
+  },
+  "all_passed": true
+}
