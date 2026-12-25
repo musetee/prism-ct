@@ -1,37 +1,47 @@
-<h1 align="center">
-  <a name="prism-ct" href="https://musetee.org/playgrounds/prism-ct/"><img src="docs/assets/prism_ct_hero.png" width="100%" alt="PRISM-CT：模拟一次扫描，评价重建结果。打开交互演示"></a>
-</h1>
+# PRISM-CT
 
-<p align="center">
-  <a href="https://musetee.org/playgrounds/prism-ct/">交互演示</a> · <a href="https://musetee.org/playgrounds/prism-ct/physics.html">物理实验室</a> · <a href="https://musetee.org/playgrounds/prism-ct/reconstruction.html">重建对比</a><br>
-  <a href="README.md"><strong>English</strong></a> ·
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
-</p>
+**PRISM-CT 是一个开源评估框架，用来研究 CT 扫描和重建方式如何影响低对比度病灶的检出。** 它模拟有病灶和无病灶的头颅螺旋 CT 扫描，用四种方法分别重建同一组投影，再用模型观察者评估两类图像有多容易区分。
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-364651.svg?labelColor=25282a" alt="许可证：Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/Python-%3E%3D3.10-364651.svg?labelColor=25282a" alt="Python 3.10 或更高版本">
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-CPU_tests-364651.svg?labelColor=25282a" alt="CPU 测试"></a>
-  <a href="studies/lesion_detectability/README.md"><img src="https://img.shields.io/badge/Study-Data_%26_code-364651.svg?labelColor=25282a" alt="研究数据与代码"></a>
-</p>
+[English](README.md) · [交互演示](#交互演示) · [研究示例](#研究示例) · [快速开始](#快速开始) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
 
-**一种 CT 重建方法更容易检出病灶时，到底是什么变好了？** PRISM-CT 对数字头部模体做宽锥角螺旋扫描仿真，用四种方法重建，再区分两种解释：病灶更清楚，还是背景更稳定。
+## 工作流程
 
-[看结果](#背景更稳定病灶并没有更清楚) · [看适用范围](#这种提升什么时候会消失) · [运行检查](#快速开始) · [取数据](studies/lesion_detectability/README.md)
+![从数字头颅的螺旋扫描，到有病灶和无病灶的重建图像，再到两种重建方法的 ROC 曲线。](docs/assets/workflow.png)
 
-> **交互演示用途：** 上方主图与[在线交互演示](https://musetee.org/playgrounds/prism-ct/)用于直观演示 CT 成像几何、能谱硬化与圆周 FDK 重建，**不是**下文宽锥角螺旋病灶研究的数据证据；下文全部数字均来自[已发布的研究数据](studies/lesion_detectability/results)。
+*图中展示四种重建方法中的两种。中间是 70 keV 无噪声扫描示例。右侧曲线来自 120 kVp 含噪扫描的[非预白化观察者（NPW）评分](studies/lesion_detectability/results/scores/scores_eval_p0.csv)，合并了 6 个病灶位置和 8 个球管起始角。*
 
-## 背景更稳定，病灶并没有更清楚
+1. **仿真扫描。** 在数字头颅模体中放入大小和对比度已知的病灶，分别模拟有病灶和无病灶的扫描。仿真考虑了 X 射线能谱、量子噪声和束硬化。
+2. **三维重建。** 将同一组投影交给四种方法，分别是加权滤波反投影（WFBP）、层厚匹配的 WFBP、Katsevich Exact 1-PI 和频率分离混合重建（FS-Hybrid）。
+3. **评估病灶检出能力。** 三种模型观察者对同一目标区域打分，分别采用固定参照、局部背景估计或视觉滤波。改变判定阈值，可以画出受试者工作特征曲线（ROC）。曲线下面积（AUC）反映评分区分有病灶和无病灶图像的能力。
 
-下面两种方法重建的是同一次扫描。病灶周围的脑组织本应灰度均匀。加权滤波反投影（WFBP）在这里留下一片暗区，频率分离混合方法（FS-Hybrid）基本消除了它。减去无病灶的图像后，两种方法留下的病灶信号几乎相同。
+**换个位置，病灶还容易检出吗？** 先合并所有位置和起始角的评分，评估跨条件的检出能力。再固定位置和角度，评估局部辨别能力。比较两者，有助于判断检出能力的变化来自背景更稳定，还是病灶本身更容易辨认。
 
-![无病灶与有 6 mm 病灶的头部切片。WFBP 在病灶位置有暗区，FS-Hybrid 没有。两者的病灶信号几乎相同。](docs/assets/example_slices.png)
+## 交互演示
 
-示例：一次无噪声的 70 keV 扫描，起始角 0°。这是一个极端例子：在全部 48 个位置与角度组合中，WFBP 的背景在这里最暗。
+[探索扫描几何](https://musetee.org/playgrounds/prism-ct/?lang=zh) · [物理实验室](https://musetee.org/playgrounds/prism-ct/physics.html?lang=zh) · [重建对比](https://musetee.org/playgrounds/prism-ct/reconstruction.html?lang=zh)
 
-### 这对检出有什么影响？
+演示站可用于观察扫描几何、束硬化和噪声的影响。首页的圆轨迹 FDK 动画用于教学。下文的病灶检出研究采用螺旋扫描。
 
-三种模型观察者在五个数据集上共评估了 5,888 次含噪声扫描（23,552 次三维重建，110,592 个观察者分数，对应已发布的 36,864 条打分记录）。主要任务是检出直径 6 mm、比周围高 10 HU 的病灶，覆盖后颅窝的六个位置和八个球管起始角。
+<details>
+<summary>预览交互演示首页</summary>
+
+[![打开圆轨迹扫描动画和重建对比工具。](docs/assets/prism_ct_hero.png)](https://musetee.org/playgrounds/prism-ct/?lang=zh)
+
+</details>
+
+## 研究示例
+
+### AUC 提高，病灶就更清楚了吗？
+
+主要任务是在闭顶头颅模体（Closed-Dome）的后颅窝检出一个直径 6 mm、比周围组织高 10 HU 的病灶。我们选取了 6 个病灶位置和 8 个球管起始角。宽锥束扫描采用 320 排探测器，半锥角为 9.17°，螺距为 1.0。
+
+![真值、WFBP 和 FS-Hybrid 的无病灶与有病灶图像。最后一行是相减后留下的病灶信号。](docs/assets/example_slices.png)
+
+*这张 70 keV 无噪声示例的起始角为 0°。在全部 48 种位置和角度组合中，这一组合的 WFBP 背景最暗。减去无病灶图像后，两种方法留下的病灶信号几乎相同。*
+
+### 背景更稳定，跨位置和角度的检出能力更强
+
+主要观察者（NPW）以固定的脑组织 CT 值为参照。FS-Hybrid 减小了不同位置和起始角之间的背景波动。合并全部评分后，观察者更容易区分有病灶和无病灶的图像。
 
 | Closed-Dome 头模，6 mm，+10 HU | WFBP | FS-Hybrid |
 |:--|--:|--:|
@@ -42,25 +52,28 @@
 | AUC，相同位置和角度 | 1.000 | 0.999 |
 | 可检测性 *d*′，相同位置和角度 | **5.90** | 4.69 |
 
-合并后，AUC 提高了 +0.293（95% 置信区间 0.291 至 0.296，按舍入前数值计算）。固定位置和起始角后，顺序反了过来：层内平均 AUC 为 1.000 对 0.999（差值 −0.0008，95% 置信区间 −0.0016 至 −0.0002），*d*′ 从 5.90 降至 4.69，因为 FS-Hybrid 的低频噪声更强。
+固定位置和角度后，两种方法的 AUC 都接近 1。检出指数 *d*′ 衡量两组评分的间距相对于评分波动有多大。FS-Hybrid 在病灶尺度上的噪声更强，*d*′ 从 5.90 降至 4.69。
 
-![各位置和起始角的背景误差，以及 WFBP 与 FS-Hybrid 合并和匹配后的可检测性。](docs/assets/study_mechanism.png)
+**如何验证背景的作用？** 保留 WFBP 的病灶信号和噪声，只把背景偏移换成 FS-Hybrid 的对应值。合并 AUC 就从 0.701 升到 0.999。
 
-(a) 每个点代表一个起始角，120 kVp，已做骨硬化校正，无噪声。(b) 左侧把所有位置和角度放在一起比较，右侧只在相同位置和角度内比较。
+### 哪些条件会改变比较结果？
 
-### 怎么确认是背景的作用？
+![不同位置和球管起始角下的背景误差，以及合并和匹配条件下的检出能力。](docs/assets/study_mechanism.png)
 
-只把 WFBP 的背景偏移换成 FS-Hybrid 的背景偏移，病灶信号和噪声都不变，合并 AUC 就从 0.701 升到 0.999。单是背景这一项就足以解释这次提升。
+*左图中每个点代表一个起始角，采用经过束硬化校正的 120 kVp 无噪声扫描。右图比较两种统计方式，一种合并所有条件，另一种在相同位置和角度内比较。*
 
-## 这种提升什么时候会消失？
+主要观察者的合并 AUC 差值为 +0.293（95% 置信区间 +0.291 至 +0.296，按舍入前数值计算）。固定位置和角度后，平均差值为 −0.0008（95% 置信区间 −0.0016 至 −0.0002）。
 
-这取决于观察者、锥角和病灶对比度。如果观察者用固定的脑组织灰度作参照（NPW），提升很大。如果观察者就近估计背景（中心与周边对比，CS）或抑制低频（NPWE），提升会消失，甚至反转。锥角较小时，提升只剩 +0.002 和 +0.004；提高病灶对比度也会明显缩小差距（S0、S2 处 6 mm 病灶从 +10 HU 升至 +20 HU 时，差值由 +0.263 降至 +0.096；将直径增至 14 mm 的影响小得多）。
+![三种模型观察者在四种条件下的合并 AUC 差值。](docs/assets/study_conditions.png)
 
-![四种条件下三种观察者的合并 AUC 差值，FS-Hybrid 减 WFBP。](docs/assets/study_conditions.png)
+*图中为 FS-Hybrid 减去 WFBP 的差值及 95% 置信区间。主要数据集包含 6 个位置，其余各行包含 2 个位置。只比较相同的两个位置时，宽锥束下 NPW 的增益为 +0.267。*
 
-FS-Hybrid 减 WFBP 的合并 AUC 及 95% 置信区间。主要数据有六个位置，其余各行有两个。只看相同的两个位置时，宽锥角的差值是 +0.267。
+- **观察者。** 当观察者就近估计背景（中心与周边对比）或通过视觉滤波抑制低频（NPWE）时，优势缩小或反转。
+- **扫描几何。** 在两组窄锥束对照中，NPW 的增益分别降至 +0.002 和 +0.004。
+- **病灶对比度。** 在 S0 和 S2 两处，直径 6 mm 的病灶从 +10 HU 提高到 +20 HU 后，增益从 +0.263 降至 +0.096。直径增至 14 mm 的影响较小。
 
-**这项研究没有证明什么**
+<details>
+<summary>研究边界与其他发现</summary>
 
 - **只有仿真。** 研究使用两个数字头模，没有患者、人工阅片或商用扫描仪数据，也没有模拟散射、运动和焦点尺寸。
 - **这是有意设计的压力测试。** 宽锥角和螺距 1.0 用来产生较强的伪影。在测试的三种螺距中，WFBP 在 1.0 时误差最大。
@@ -68,12 +81,7 @@ FS-Hybrid 减 WFBP 的合并 AUC 及 95% 置信区间。主要数据有六个位
 - **FS-Hybrid 也有伪影。** Exact 1-PI 会在 FORBILD 头模的均匀组织中留下一个小的假暗点，FS-Hybrid 继承了其中一部分。
 - **第二个头模的位置不同。** FORBILD 的病灶位于眼眶附近的颅底，不在后颅窝。
 
-## 研究怎么做
-
-1. **定义解剖结构。** Closed-Dome 是主要头模，[FORBILD 头模](https://www.dkfz.de/en/x-ray-imaging-and-computed-tomography/head-phantom)用来检查另一种解剖结构。
-2. **模拟扫描。** 射线以双精度穿过连续几何体，因此没有任何重建方法与仿真共用体素网格。主要扫描条件是 320 排、半锥角 9.17°、螺距 1.0 和 120 kVp 能谱。
-3. **用同一组投影做四种重建。** 包括 WFBP、层厚匹配的 WFBP、Exact 1-PI（Katsevich）和 FS-Hybrid。FS-Hybrid 的低频取自 Exact 1-PI，高频取自 WFBP。
-4. **打分并拆开原因。** 三种模型观察者给每张图像打分。先比较合并与匹配后的结果，再分别交换平均图像、噪声和背景偏移，找出提升来自哪里。
+</details>
 
 ## 快速开始
 
@@ -89,7 +97,9 @@ bash scripts/smoke_repro.sh
 
 `fetch_forbild.py` 从固定提交下载 FORBILD 定义，并核对 SHA-256。原始来源没有写明许可证，所以本仓库不附带该文件。缺少它时，FORBILD 相关测试会跳过。
 
-## 复现数字
+## 复现分析
+
+[研究说明](studies/lesion_detectability/README.md)列出了扫描设计、随机种子和 GPU 运行命令。五个数据集共包含 5,888 次含噪扫描、23,552 个重建体和 110,592 个观察者评分。发布的 36,864 条记录中，每条包含三种评分。
 
 | 检查内容 | 命令 | 4 核 CPU 用时 |
 |:--|:--|:--|
@@ -98,18 +108,16 @@ bash scripts/smoke_repro.sh
 | 从模体到 16 项背景误差，完整走一次无噪声 70 keV 扫描 | `bash scripts/reproduce_study.sh scan` | 约 4 分钟 |
 | 重绘 README 数据图（`study_mechanism.png`、`study_conditions.png`） | `python scripts/plot_study_figures.py` | 几秒 |
 
-**复现范围说明**
+### 复现范围
 
-- **仅需 CPU（本仓库可直接跑完）：** 核对全部 159 项报告数值；从已发布的 36,864 条打分记录重算全部 22 份统计表与 bootstrap 置信区间；端到端重跑一次无噪声 70 keV 扫描与 4 种重建并比对 16 项 GPU 存档背景误差（4 位置 × 4 方法，容差 0.02 HU）；重绘两张 README 数据图（`example_slices.png` 亦可在 CPU 约 10 分钟通过 `python -m forward_recon.example_slices` 加 `--slices` 重绘）；运行全部 CPU 单元测试。
-- **需要 CUDA GPU 与 `diffct >= 2.5.4`：** 从零重跑全部 5,888 次含噪声 120 kVp 扫描的解析前向投影、两步骨硬化校正与 23,552 次 FP32（关闭 TF32）三维重建，以及早期几何基准中的迭代方法（CGLS、PWLS-Huber）。
-- **未随仓库分发（仅提供聚合数值或按需下载）：** 原始三维重建图像缓存（体量过大未入 Git，因此 `mechanism_*.csv` 可核对报告值但无缓存时无法重算）；WFBP 参数扫描原脚本与 GPL 许可的 FreeCT\_wFBP 适配代码（仅收录对照结果值）；无许可证的 FORBILD 模体文件（通过 `scripts/fetch_forbild.py` 按固定提交与 SHA-256 按需下载）。
+- **CPU。** 可重算评分统计和置信区间，运行一次无噪声扫描并核对 16 个背景误差值，容差为 0.02 HU。图表命令重绘两张统计图。
+- **GPU。** 从头运行 120 kVp 含噪扫描、两遍束硬化校正和三维重建，需要 CUDA 和 `diffct >= 2.5.4`。研究采用 FP32，关闭 TF32。
+- **数据边界。** 仓库未附原始三维缓存。可以核对已发布的机制分析数值，但完整重算需要重建缓存。WFBP 参数扫描和 FreeCT_wFBP 对照仅提供比较结果。
 
-完整数据清单、随机种子与 GPU 运行命令见[研究说明](studies/lesion_detectability/README.md)（英文）。
-
-## 早期的几何基准
-
-本仓库最初用来比较重建误差，还包括圆周扫描和迭代方法。相关代码和结果仍然保留，并有[单独说明](docs/geometry-benchmark.md)（英文）。它回答的是另一个问题，不能用来支持上面的病灶检出结果。
+[早期几何基准](docs/geometry-benchmark.md)涵盖圆轨迹和迭代重建。该基准与这里的螺旋扫描病灶检出研究分别报告。
 
 ## 引用与许可
 
-作者信息见 [CITATION.cff](CITATION.cff)。代码采用 [Apache 2.0](LICENSE) 许可证，第三方组件见 [NOTICE](NOTICE)。
+[Zenodo 归档 v0.2.0](https://doi.org/10.5281/zenodo.25641957) · [引用信息](CITATION.cff) · [Apache 2.0](LICENSE) · [第三方声明](NOTICE)
+
+*A task-based framework for evaluating low-contrast lesion detectability in simulated wide-cone helical head CT.*

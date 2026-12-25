@@ -1,37 +1,47 @@
-<h1 align="center">
-  <a name="prism-ct" href="https://musetee.org/playgrounds/prism-ct/"><img src="docs/assets/prism_ct_hero.png" width="100%" alt="PRISM-CT. Simulate a scan, evaluate the reconstruction. Open interactive demo"></a>
-</h1>
+# PRISM-CT
 
-<p align="center">
-  <a href="https://musetee.org/playgrounds/prism-ct/">Interactive demo</a> · <a href="https://musetee.org/playgrounds/prism-ct/physics.html">Physics Lab</a> · <a href="https://musetee.org/playgrounds/prism-ct/reconstruction.html">Reconstruction</a><br>
-  <a href="README.md"><strong>English</strong></a> ·
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
-</p>
+**PRISM-CT is an open-source framework for evaluating how CT acquisition and reconstruction affect low-contrast lesion detectability.** It simulates helical head CT scans with and without a lesion, reconstructs the same projections four ways, and measures how well model observers can tell the two cases apart.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-364651.svg?labelColor=25282a" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/Python-%3E%3D3.10-364651.svg?labelColor=25282a" alt="Python 3.10 or later">
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-CPU_tests-364651.svg?labelColor=25282a" alt="CPU tests"></a>
-  <a href="studies/lesion_detectability/README.md"><img src="https://img.shields.io/badge/Study-Data_%26_code-364651.svg?labelColor=25282a" alt="Study data and code"></a>
-</p>
+[简体中文](README.zh-CN.md) · [Interactive demo](#interactive-demo) · [Example study](#example-study) · [Quick start](#quick-start) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
 
-**When a CT reconstruction scores better at finding lesions, what improved?** PRISM-CT simulates wide-cone helical scans of a digital head, reconstructs them with four methods, and separates two explanations: a clearer lesion or a steadier background.
+## Workflow
 
-[See the result](#a-steadier-background-not-a-clearer-lesion) · [Know its limits](#when-does-the-gain-disappear) · [Run the checks](#quick-start) · [Get the data](studies/lesion_detectability/README.md)
+![A helical scan of a digital head, matched images with and without a lesion, and receiver operating characteristic curves for two reconstruction methods.](docs/assets/workflow.png)
 
-> **Interactive demo:** The banner above and the [web demo](https://musetee.org/playgrounds/prism-ct/) are for teaching and visual exploration of CT geometry, beam hardening, and circular FDK reconstruction. They are **not** study evidence for the wide-cone helical paper below; every number in this README comes from the [released study data](studies/lesion_detectability/results).
+*Two of the four methods are shown. The images are from a noiseless 70 keV scan. The curves use [nonprewhitening (NPW) observer scores](studies/lesion_detectability/results/scores/scores_eval_p0.csv) from noisy 120 kVp scans pooled across six sites and eight starting angles.*
 
-## A steadier background, not a clearer lesion
+1. **Simulate the scan.** Insert a lesion of known size and contrast into a digital head. Simulate scans with and without it. The model accounts for the X-ray spectrum, quantum noise and beam hardening.
+2. **Reconstruct the volume.** Give each method the same projections. Compare weighted filtered backprojection (WFBP), WFBP with matched slice thickness, Katsevich Exact 1-PI and the frequency-split hybrid (FS-Hybrid).
+3. **Evaluate detectability.** Three model observers score the same image patch at a known site. They use a fixed reference, a local background estimate or an eye filter. Varying the decision threshold gives a receiver operating characteristic (ROC) curve. Its area (AUC) measures how well scores separate lesion-present from lesion-absent images.
 
-The two methods below reconstruct the same scan. The brain around the lesion should have one uniform gray level. Weighted filtered backprojection (WFBP) leaves a dark area there. The frequency-split hybrid (FS-Hybrid) removes most of it. Subtracting the scan without the lesion shows almost the same lesion signal for both.
+**What changes when the target moves?** Pool all sites and tube starting angles to test performance across conditions. Then compare images at the same site and angle to isolate local discrimination. The difference helps distinguish a steadier background from a more visible lesion.
 
-![Head slices without and with a 6 mm lesion. WFBP shows a dark area at the lesion site, FS-Hybrid does not. The lesion signal is nearly the same.](docs/assets/example_slices.png)
+## Interactive demo
 
-*Illustration: one noiseless 70 keV scan at a starting angle of 0°. This is an extreme case, with the darkest WFBP background of all 48 site and angle pairs.*
+[Explore the scanner](https://musetee.org/playgrounds/prism-ct/) · [Physics Lab](https://musetee.org/playgrounds/prism-ct/physics.html) · [Compare reconstructions](https://musetee.org/playgrounds/prism-ct/reconstruction.html)
 
-### What does that do to detection?
+The demo illustrates scan geometry, beam hardening and noise. Its circular FDK animation is a teaching example. The lesion study below uses helical scans.
 
-Three model observers scored 5,888 noisy scans across five datasets (23,552 3D reconstructions, 110,592 observer scores; 36,864 rows in the released score tables). The primary task was a 6 mm, +10 HU lesion at six sites in the posterior fossa and eight tube starting angles.
+<details>
+<summary>Preview the interactive scanner</summary>
+
+[![Open the circular scan animation and explore the reconstruction tools.](docs/assets/prism_ct_hero.png)](https://musetee.org/playgrounds/prism-ct/)
+
+</details>
+
+## Example study
+
+### Does a higher AUC mean a clearer lesion?
+
+In the primary task, a 6 mm lesion was 10 HU brighter than the surrounding tissue. We placed it at six sites in the posterior fossa of the Closed-Dome head and simulated eight tube starting angles. The wide-cone protocol used 320 detector rows, a 9.17° half-cone angle and pitch 1.0.
+
+![Ground truth, WFBP and FS-Hybrid with and without the target. The last row shows the lesion signal after subtraction.](docs/assets/example_slices.png)
+
+*At this site and 0° starting angle, WFBP produced the darkest background of the 48 combinations. Subtracting the lesion-free image reveals nearly the same lesion signal in both methods. This illustration uses a noiseless 70 keV scan.*
+
+### A steadier background improved pooled detection
+
+The primary observer (NPW) compares image values with a fixed brain reference. For this observer, FS-Hybrid reduced the variation in background CT values. Across sites and angles, that made lesion-present and lesion-absent scores easier to separate.
 
 | Closed-Dome head, 6 mm, +10 HU | WFBP | FS-Hybrid |
 |:--|--:|--:|
@@ -42,25 +52,28 @@ Three model observers scored 5,888 noisy scans across five datasets (23,552 3D r
 | AUC, same site and angle | 1.000 | 0.999 |
 | Detectability *d*′, same site and angle | **5.90** | 4.69 |
 
-The pooled gain in AUC was +0.293 (95% CI 0.291 to 0.296, computed before rounding). At a fixed site and angle the order reversed: mean within-stratum AUC was 1.000 vs. 0.999 (difference −0.0008, 95% CI −0.0016 to −0.0002), and *d*′ fell from 5.90 to 4.69 because FS-Hybrid carries more low-frequency noise.
+At a fixed site and angle, both AUCs were close to 1. The detectability index *d*′, which measures score separation relative to variability, fell from 5.90 to 4.69 with FS-Hybrid as lesion-scale noise increased.
 
-![Background error by site and starting angle, and pooled against matched detectability for WFBP and FS-Hybrid.](docs/assets/study_mechanism.png)
+**What explains the gain?** Replacing only the WFBP background offsets with those from FS-Hybrid raised pooled AUC from 0.701 to 0.999. The WFBP lesion signal and noise stayed unchanged.
 
-*(a) Each marker is one starting angle, 120 kVp with bone beam-hardening correction, no noise. (b) Pooled values compare lesions across sites and angles. Matched values compare them at the same site and angle.*
+### How the comparison changes across conditions
 
-### How do we know it is the background?
+![Background errors by site and tube angle, with pooled and matched detectability.](docs/assets/study_mechanism.png)
 
-Replacing only the background offset of WFBP with that of FS-Hybrid raised its pooled AUC from 0.701 to 0.999. Lesion signal and noise stayed the same. The background alone was enough to explain the gain.
+*Each point on the left represents one starting angle in a noiseless 120 kVp scan after beam hardening correction. The right panel compares pooled and matched scores.*
 
-## When does the gain disappear?
+For the primary observer, the pooled AUC difference was +0.293 (95% CI +0.291 to +0.296, before rounding). The mean difference within matched conditions was −0.0008 (95% CI −0.0016 to −0.0002).
 
-It depends on the observer, the cone angle, and lesion contrast. The gain is large for an observer that judges brightness against a fixed brain reference (NPW). It vanishes or reverses for observers that estimate the background locally (center-surround) or suppress low frequencies (NPWE). It shrinks to +0.002 and +0.004 at a narrow cone, and narrows with higher lesion contrast (+0.096 at +20 HU vs. +0.263 at +10 HU for 6 mm across S0 and S2, while increasing diameter to 14 mm changes it much less).
+![Pooled AUC differences between FS-Hybrid and WFBP across three model observers and four scan settings.](docs/assets/study_conditions.png)
 
-![Pooled AUC difference between FS-Hybrid and WFBP for three observers in four settings.](docs/assets/study_conditions.png)
+*FS-Hybrid minus WFBP, with 95% confidence intervals. The primary dataset uses six sites. The other rows use two. At those same two sites, the wide-cone NPW gain was +0.267.*
 
-*FS-Hybrid minus WFBP, pooled AUC with 95% confidence intervals. The primary dataset has six sites, every other row has two. For a like-for-like comparison of cone angles, the wide-cone value at the same two sites is +0.267.*
+- **Observer.** The advantage shrank or reversed when the observer estimated the local background (center-surround) or attenuated low frequencies with an eye filter (NPWE).
+- **Geometry.** In the two narrow-cone controls, the NPW gain fell to +0.002 and +0.004.
+- **Lesion contrast.** For 6 mm lesions at sites S0 and S2, the gain fell from +0.263 at +10 HU to +0.096 at +20 HU. Increasing diameter to 14 mm had less effect.
 
-**What the study does not show**
+<details>
+<summary>Study limits and other findings</summary>
 
 - **Simulation only.** Two digital heads, no patients, no human readers, no commercial scanner. X-ray scatter, motion and focal-spot size are not modeled.
 - **A stress test by design.** The wide cone and pitch 1.0 were chosen to produce strong artifacts. WFBP error was highest at pitch 1.0 among the three pitches tested.
@@ -68,12 +81,7 @@ It depends on the observer, the cone angle, and lesion contrast. The gain is lar
 - **FS-Hybrid has its own artifacts.** It inherits part of a small false dark spot that Exact 1-PI leaves in uniform tissue of the FORBILD head.
 - **Different regions in the second head.** The FORBILD sites lie at the skull base near the orbits, not in the posterior fossa.
 
-## How the study works
-
-1. **Define the anatomy.** Closed-Dome is the primary head. The [FORBILD head](https://www.dkfz.de/en/x-ray-imaging-and-computed-tomography/head-phantom) tests a second anatomy.
-2. **Simulate the scan.** Rays are integrated through continuous shapes in double precision, so no reconstruction method shares a voxel grid with the simulator. The primary geometry has 320 rows, a 9.17° half-cone angle, pitch 1.0 and a 120 kVp spectrum.
-3. **Reconstruct four ways from the same projections.** WFBP, WFBP with matched slice thickness, Exact 1-PI (Katsevich) and FS-Hybrid, which takes low frequencies from Exact 1-PI and high frequencies from WFBP.
-4. **Score and separate.** Three model observers score every image. Comparing pooled with matched pairs, and exchanging mean images, noise and background offsets, shows where a gain comes from.
+</details>
 
 ## Quick start
 
@@ -89,7 +97,9 @@ bash scripts/smoke_repro.sh
 
 The fetch step downloads the FORBILD definition from a fixed commit and checks its SHA-256. It is not redistributed here because its sources state no licence. Without it, the FORBILD tests are skipped.
 
-## Reproduce the numbers
+## Reproducibility
+
+The [study guide](studies/lesion_detectability/README.md) includes the scan design, random seeds and GPU commands. Across five datasets, 5,888 noisy scans yielded 23,552 volumes and 110,592 observer scores. Each of the 36,864 score records holds three scores.
 
 | What you check | Command | Time on 4 CPU cores |
 |:--|:--|:--|
@@ -98,18 +108,16 @@ The fetch step downloads the FORBILD definition from a fixed commit and checks i
 | One noiseless 70 keV scan from phantom to 16 background errors | `bash scripts/reproduce_study.sh scan` | about 4 minutes |
 | README data figures (`study_mechanism.png`, `study_conditions.png`) | `python scripts/plot_study_figures.py` | seconds |
 
-**Reproducibility scope**
+### What can I reproduce?
 
-- **CPU only (included here):** verifies all 159 reported values, recomputes all 22 statistics tables and bootstrap CIs from the released observer scores, checks one noiseless 70 keV scan from phantom to 16 GPU-archived background errors (4 sites × 4 methods, tolerance 0.02 HU), redraws the two README data figures (`example_slices.png` can also be regenerated on CPU in ~10 minutes via `python -m forward_recon.example_slices` followed by `--slices`), and runs the CPU test suite.
-- **Requires CUDA GPUs and `diffct >= 2.5.4`:** rerunning all 5,888 noisy 120 kVp forward projections, two-pass bone beam-hardening correction, and 23,552 FP32 reconstructions (TF32 disabled), as well as the iterative baselines in the earlier geometry benchmark.
-- **Not redistributed in Git:** the raw 3D reconstruction cache (too large for Git, so `mechanism_*.csv` tables are checked against reported values rather than recomputed without the cache), the original WFBP parameter-sweep scripts and GPL-licensed FreeCT\_wFBP adaptation (only their comparison values are included), and the unlicensed FORBILD phantom definition (downloaded on demand by `scripts/fetch_forbild.py` with SHA-256 verification).
+- **CPU.** Recompute the score statistics and confidence intervals. Check 16 background errors from one noiseless scan against the archived GPU results within 0.02 HU. The plotting command redraws the two statistical figures.
+- **GPU.** Running the noisy 120 kVp scans, two-pass bone beam hardening correction and 3D reconstructions from scratch requires CUDA and `diffct >= 2.5.4`. The study used FP32 with TF32 disabled.
+- **Data limits.** The raw 3D cache is excluded. You can check the reported mechanism values, but recomputing them requires rebuilding the cache. Only comparison values are included for the WFBP parameter sweep and FreeCT_wFBP adaptation.
 
-See the [study guide](studies/lesion_detectability/README.md) for manifests, random seeds, and full GPU workflow commands.
-
-## Earlier geometry benchmark
-
-The repository began as a benchmark of reconstruction error with circular and iterative methods. Its code and results remain available and are [documented separately](docs/geometry-benchmark.md). They answer a different question and do not support the lesion results above.
+The [earlier geometry benchmark](docs/geometry-benchmark.md) covers circular and iterative reconstruction. Its results are separate from the helical lesion study.
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for the authors. The code is licensed under [Apache 2.0](LICENSE). Third-party components are listed in [NOTICE](NOTICE).
+[PRISM-CT v0.2.0 on Zenodo](https://doi.org/10.5281/zenodo.25641957) · [Citation metadata](CITATION.cff) · [Apache 2.0](LICENSE) · [Third-party notices](NOTICE)
+
+*A task-based framework for evaluating low-contrast lesion detectability in simulated wide-cone helical head CT.*
