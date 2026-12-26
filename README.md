@@ -2,7 +2,7 @@
 
 **PRISM-CT is an open-source framework for evaluating how CT acquisition and reconstruction affect low-contrast lesion detectability.** It simulates helical head CT scans with and without a lesion, reconstructs the same projections four ways, and measures how well model observers can tell the two cases apart.
 
-[简体中文](README.zh-CN.md) · [Interactive demo](https://musetee.org/playgrounds/prism-ct/) · [Example study](#example-study) · [Quick start](#quick-start) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
+[简体中文](README.zh-CN.md) · [Simulator](#ct-simulator) · [Interactive demo](https://musetee.org/playgrounds/prism-ct/) · [Example study](#example-study) · [Quick start](#quick-start) · [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.25641957)
 
 ## Workflow
 
@@ -15,6 +15,38 @@
 3. **Evaluate detectability.** Three model observers score the same image patch at a known site. They use a fixed reference, a local background estimate or an eye filter. Varying the decision threshold gives a receiver operating characteristic (ROC) curve. Its area (AUC) measures how well scores separate lesion-present from lesion-absent images.
 
 **What changes when the target moves?** Pool all sites and tube starting angles to test performance across conditions. Then compare images at the same site and angle to isolate local discrimination. The difference helps distinguish a steadier background from a more visible lesion.
+
+## CT simulator
+
+**Change the scanner geometry while keeping the head and lesion fixed.** PRISM-CT traces four sub-rays per detector cell through a continuous 3D head model, independently of the reconstruction grid. Both X-ray models use the same water- and bone-equivalent path lengths.
+
+![A helical source and curved detector define the rays. Water and bone path lengths feed a 70 keV reference and a 120 kVp model with optional Poisson noise.](docs/assets/simulator.svg)
+
+*The scanner and Closed-Dome head are schematic. Each spectrum is scaled to its own peak.*
+
+| Input | Settings in the Python code |
+|---|---|
+| [Scanner](src/research/head_cone_beam.py#L381-L454) | Detector rows, channels, spacing at isocenter, source-to-isocenter distance and source-to-detector distance |
+| [Helical scan](studies/lesion_detectability/src/forward_recon/sites.py#L507-L558) | Pitch, views per turn, number of turns and tube starting angle |
+| [Target](studies/lesion_detectability/src/forward_recon/sites.py#L51-L94) | Head phantom (Closed-Dome or FORBILD), lesion position, diameter and contrast |
+| [X-ray model](studies/lesion_detectability/src/forward_recon/pipeline.py#L338-L355) | Noiseless 70 keV reference or 120 kVp with beam-hardening correction and optional Poisson noise |
+
+**What determines scan coverage?** In the wide-cone preset, 512 channels span a transverse scan field of view of about **279 mm**. The 320 rows cover **192 mm** along the rotation axis at isocenter.
+
+<details>
+<summary>How the three study presets change coverage and table travel</summary>
+
+All three use pitch 1.0 and 0.60 mm row spacing at isocenter. The third preset multiplies both source distances in the wide-cone setup by five. It narrows the cone and fan angles while keeping the table travel per turn fixed.
+
+| Preset | Rows | Half-cone angle | Table travel per turn |
+|---|---:|---:|---:|
+| Narrow cone | 64 | 1.85° | 38.4 mm |
+| Wide cone | 320 | 9.17° | 192 mm |
+| Fivefold distances | 320 | 1.85° | 192 mm |
+
+For a centered curved detector, the ideal scan diameter is `2R sin(γ)`, where `R` is the source-to-isocenter distance and `γ` is the half-fan angle. With [512 channels at a spacing of 0.55 mm at isocenter](src/scripts/run_head_ct_benchmark.py#L65-L72) and `R = 595 mm`, the half-fan angle is `γ = 512 × 0.55 / (2 × 595) rad`. The reconstructed image can cover a smaller area.
+
+</details>
 
 ## Interactive demo
 
